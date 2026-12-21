@@ -14,7 +14,46 @@ ShellRoot {
     property bool launcherOpen: false
     property bool clipboardOpen: false
     property bool settingsOpen: false
-    property bool quickSettingsOpen: false
+    property bool networkOpen: false
+    property bool audioOpen: false
+
+    function closeAllPopups() {
+        root.launcherOpen = false;
+        root.clipboardOpen = false;
+        root.settingsOpen = false;
+        root.networkOpen = false;
+        root.audioOpen = false;
+    }
+
+    function toggleSettings() {
+        const next = !root.settingsOpen;
+        root.closeAllPopups();
+        root.settingsOpen = next;
+    }
+
+    function toggleClipboard() {
+        const next = !root.clipboardOpen;
+        root.closeAllPopups();
+        root.clipboardOpen = next;
+    }
+
+    function toggleLauncher() {
+        const next = !root.launcherOpen;
+        root.closeAllPopups();
+        root.launcherOpen = next;
+    }
+
+    function toggleNetworkPopup() {
+        const next = !root.networkOpen;
+        root.closeAllPopups();
+        root.networkOpen = next;
+    }
+
+    function toggleAudioPopup() {
+        const next = !root.audioOpen;
+        root.closeAllPopups();
+        root.audioOpen = next;
+    }
 
     function testNotificationSound() {
         notificationsOverlay.playTestSound();
@@ -53,6 +92,14 @@ ShellRoot {
         shellRoot: root
     }
 
+    NetworkPopup {
+        shellRoot: root
+    }
+
+    AudioPopup {
+        shellRoot: root
+    }
+
     Osd {
         id: osdOverlay
     }
@@ -67,22 +114,32 @@ ShellRoot {
 
     IpcHandler {
         target: "launcher"
-        function toggle() { root.launcherOpen = !root.launcherOpen; }
+        function toggle() { root.toggleLauncher(); }
     }
 
     IpcHandler {
         target: "clipboard"
-        function toggle() { root.clipboardOpen = !root.clipboardOpen; }
+        function toggle() { root.toggleClipboard(); }
     }
 
     IpcHandler {
         target: "settings"
-        function toggle() { root.settingsOpen = !root.settingsOpen; }
+        function toggle() { root.toggleSettings(); }
     }
 
     IpcHandler {
         target: "quicksettings"
-        function toggle() { root.settingsOpen = !root.settingsOpen; }
+        function toggle() { root.toggleSettings(); }
+    }
+
+    IpcHandler {
+        target: "network"
+        function toggle() { root.toggleNetworkPopup(); }
+    }
+
+    IpcHandler {
+        target: "audio"
+        function toggle() { root.toggleAudioPopup(); }
     }
 
     IpcHandler {

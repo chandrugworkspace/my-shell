@@ -13,7 +13,7 @@ Singleton {
     property int fontSizeXl: 18
     property int fontSizeClock: 64
 
-    property int barHeight: 36
+    property int barHeight: 42
     property int spacingXs: 4
     property int spacingSm: 6
     property int spacingMd: 10
@@ -29,63 +29,49 @@ Singleton {
     property bool dark: true
     property string schemeType: "scheme-tonal-spot"
 
-    property color background: "#141213"
-    property color surface: "#141213"
-    property color surfaceVariant: "#524345"
-    property color surfaceContainerLowest: "#0f0d0e"
-    property color surfaceContainerLow: "#1d1b1c"
-    property color surfaceContainer: "#211f20"
-    property color surfaceContainerHigh: "#2c292a"
-    property color surfaceContainerHighest: "#373435"
-    property color inverseSurface: "#ebe0e1"
-    property color inverseOnSurface: "#322f30"
-    property color surfaceTint: "#ffb2bc"
+    property color background: "#161112"
+    property color surface: "#161112"
+    property color surfaceVariant: "#524344"
+    property color surfaceContainerLowest: "#110d0e"
+    property color surfaceContainerLow: "#1f191a"
+    property color surfaceContainer: "#251e1f"
+    property color surfaceContainerHigh: "#302829"
+    property color surfaceContainerHighest: "#3b3233"
+    property color inverseSurface: "#f0dedf"
+    property color inverseOnSurface: "#362e2f"
+    property color surfaceTint: "#ffb2b9"
 
-    property color primary: "#ffb2bc"
-    property color primaryContainer: "#72333c"
-    property color secondary: "#e5bdc2"
-    property color secondaryContainer: "#5c3f43"
-    property color tertiary: "#eabc93"
-    property color tertiaryContainer: "#5f401f"
+    property color primary: "#ffb2b9"
+    property color primaryContainer: "#72333b"
+    property color secondary: "#e6bdc0"
+    property color secondaryContainer: "#5c3f42"
+    property color tertiary: "#e8be91"
+    property color tertiaryContainer: "#5e411d"
     property color error: "#ffb4ab"
     property color errorContainer: "#93000a"
-    property color outline: "#9e8c8e"
-    property color outlineVariant: "#524345"
+    property color outline: "#a08c8d"
+    property color outlineVariant: "#524344"
 
-    property color _onBackground: "#ebe0e1"
-    property color _onSurface: "#ebe0e1"
-    property color _onSurfaceVariant: "#d7c1c3"
-    property color _onPrimary: "#561d26"
-    property color _onPrimaryContainer: "#ffd9dd"
-    property color _onSecondary: "#43292d"
-    property color _onSecondaryContainer: "#ffd9dd"
-    property color _onTertiary: "#452a0b"
-    property color _onTertiaryContainer: "#ffdcb8"
-    property color _onError: "#690005"
-    property color _onErrorContainer: "#ffdad6"
-
-    readonly property color onBackground: root._onBackground
-    readonly property color onSurface: root._onSurface
-    readonly property color onSurfaceVariant: root._onSurfaceVariant
-    readonly property color onPrimary: root._onPrimary
-    readonly property color onPrimaryContainer: root._onPrimaryContainer
-    readonly property color onSecondary: root._onSecondary
-    readonly property color onSecondaryContainer: root._onSecondaryContainer
-    readonly property color onTertiary: root._onTertiary
-    readonly property color onTertiaryContainer: root._onTertiaryContainer
-    readonly property color onError: root._onError
-    readonly property color onErrorContainer: root._onErrorContainer
+    property color fgBackground: "#f2e5e6"
+    property color fg: "#f2e5e6"
+    property color fgMuted: "#d7c1c3"
+    property color fgPrimary: "#561d25"
+    property color fgPrimaryContainer: "#ffd9dc"
+    property color fgSecondary: "#44292c"
+    property color fgSecondaryContainer: "#ffd9dc"
+    property color fgTertiary: "#442b08"
+    property color fgTertiaryContainer: "#ffdcb8"
+    property color fgError: "#690005"
+    property color fgErrorContainer: "#ffdad6"
 
     readonly property color bg: root.surfaceContainerLowest
     readonly property color bgElevated: root.surfaceContainerLow
     readonly property color bgCard: root.surfaceContainer
     readonly property color bgHover: root.surfaceContainerHigh
-    readonly property color fg: root._onSurface
-    readonly property color fgMuted: root._onSurfaceVariant
     readonly property color accent: root.primary
-    readonly property color accentText: root._onPrimary
-    readonly property color border: Qt.rgba(root.outlineVariant.r, root.outlineVariant.g, root.outlineVariant.b, 0.55)
-    readonly property color borderStrong: Qt.rgba(root.outline.r, root.outline.g, root.outline.b, 0.7)
+    readonly property color accentText: root.fgPrimary
+    readonly property color border: Qt.rgba(root.outlineVariant.r, root.outlineVariant.g, root.outlineVariant.b, 0.72)
+    readonly property color borderStrong: Qt.rgba(root.outline.r, root.outline.g, root.outline.b, 0.85)
 
     signal paletteUpdated()
 
@@ -109,11 +95,11 @@ Singleton {
         if (!colors)
             return;
         root.background = readColor(colors.background, root.background);
-        root._onBackground = readColor(colors.on_background, root._onBackground);
+        root.fgBackground = readColor(colors.on_background, root.fgBackground);
         root.surface = readColor(colors.surface, root.surface);
-        root._onSurface = readColor(colors.on_surface, root._onSurface);
+        root.fg = readColor(colors.on_surface, root.fg);
         root.surfaceVariant = readColor(colors.surface_variant, root.surfaceVariant);
-        root._onSurfaceVariant = readColor(colors.on_surface_variant, root._onSurfaceVariant);
+        root.fgMuted = readColor(colors.on_surface_variant, root.fgMuted);
         root.surfaceContainerLowest = readColor(colors.surface_container_lowest, root.surfaceContainerLowest);
         root.surfaceContainerLow = readColor(colors.surface_container_low, root.surfaceContainerLow);
         root.surfaceContainer = readColor(colors.surface_container, root.surfaceContainer);
@@ -124,24 +110,24 @@ Singleton {
         root.surfaceTint = readColor(colors.surface_tint, root.surfaceTint);
 
         root.primary = readColor(colors.primary, root.primary);
-        root._onPrimary = readColor(colors.on_primary, root._onPrimary);
+        root.fgPrimary = readColor(colors.on_primary, root.fgPrimary);
         root.primaryContainer = readColor(colors.primary_container, root.primaryContainer);
-        root._onPrimaryContainer = readColor(colors.on_primary_container, root._onPrimaryContainer);
+        root.fgPrimaryContainer = readColor(colors.on_primary_container, root.fgPrimaryContainer);
 
         root.secondary = readColor(colors.secondary, root.secondary);
-        root._onSecondary = readColor(colors.on_secondary, root._onSecondary);
+        root.fgSecondary = readColor(colors.on_secondary, root.fgSecondary);
         root.secondaryContainer = readColor(colors.secondary_container, root.secondaryContainer);
-        root._onSecondaryContainer = readColor(colors.on_secondary_container, root._onSecondaryContainer);
+        root.fgSecondaryContainer = readColor(colors.on_secondary_container, root.fgSecondaryContainer);
 
         root.tertiary = readColor(colors.tertiary, root.tertiary);
-        root._onTertiary = readColor(colors.on_tertiary, root._onTertiary);
+        root.fgTertiary = readColor(colors.on_tertiary, root.fgTertiary);
         root.tertiaryContainer = readColor(colors.tertiary_container, root.tertiaryContainer);
-        root._onTertiaryContainer = readColor(colors.on_tertiary_container, root._onTertiaryContainer);
+        root.fgTertiaryContainer = readColor(colors.on_tertiary_container, root.fgTertiaryContainer);
 
         root.error = readColor(colors.error, root.error);
-        root._onError = readColor(colors.on_error, root._onError);
+        root.fgError = readColor(colors.on_error, root.fgError);
         root.errorContainer = readColor(colors.error_container, root.errorContainer);
-        root._onErrorContainer = readColor(colors.on_error_container, root._onErrorContainer);
+        root.fgErrorContainer = readColor(colors.on_error_container, root.fgErrorContainer);
 
         root.outline = readColor(colors.outline, root.outline);
         root.outlineVariant = readColor(colors.outline_variant, root.outlineVariant);
@@ -156,7 +142,7 @@ Singleton {
         const c2 = readColor(base16.color2, root.tertiary);
         const c4 = readColor(base16.color4, root.primary);
         const c5 = readColor(base16.color5, root.secondary);
-        const c7 = readColor(base16.color7, root._onSurface);
+        const c7 = readColor(base16.color7, root.fg);
         const c8 = readColor(base16.color8, root.outline);
         root.background = c0;
         root.surface = c0;
@@ -165,9 +151,9 @@ Singleton {
         root.surfaceContainer = Qt.lighter(c0, 1.3);
         root.surfaceContainerHigh = Qt.lighter(c0, 1.5);
         root.surfaceContainerHighest = Qt.lighter(c0, 1.75);
-        root._onBackground = c7;
-        root._onSurface = c7;
-        root._onSurfaceVariant = Qt.darker(c7, 1.2);
+        root.fgBackground = c7;
+        root.fg = c7;
+        root.fgMuted = Qt.darker(c7, 1.2);
         root.primary = c4;
         root.secondary = c5;
         root.tertiary = c2;

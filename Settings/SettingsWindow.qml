@@ -176,7 +176,7 @@ PanelWindow {
             radius: 8
             y: 3
             x: tp.checked ? 23 : 3
-            color: tp.checked ? Theme.onPrimary : Theme.onSurfaceVariant
+            color: tp.checked ? Theme.fgPrimary : Theme.fgMuted
 
             Behavior on x { NumberAnimation { duration: 130; easing.type: Easing.OutCubic } }
         }
@@ -264,7 +264,7 @@ PanelWindow {
                                 text: "󰒓"
                                 font.family: Theme.fontFamily
                                 font.pixelSize: 14
-                                color: Theme.onPrimaryContainer
+                                color: Theme.fgPrimaryContainer
                             }
                         }
                         Column {
@@ -273,13 +273,13 @@ PanelWindow {
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.fontSizeMd
                                 font.weight: Font.Bold
-                                color: Theme.onSurface
+                                color: Theme.fg
                             }
                             Text {
                                 text: "Settings"
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.fontSizeXs
-                                color: Theme.onSurfaceVariant
+                                color: Theme.fgMuted
                             }
                         }
                     }
@@ -309,14 +309,14 @@ PanelWindow {
                                     text: navItem.modelData.icon
                                     font.family: Theme.fontFamily
                                     font.pixelSize: 14
-                                    color: navItem.active ? Theme.onPrimaryContainer : Theme.onSurfaceVariant
+                                    color: navItem.active ? Theme.fgPrimaryContainer : Theme.fgMuted
                                 }
                                 Text {
                                     text: navItem.modelData.label
                                     font.family: Theme.fontFamily
                                     font.pixelSize: Theme.fontSizeSm
                                     font.weight: navItem.active ? Font.Bold : Font.Medium
-                                    color: navItem.active ? Theme.onPrimaryContainer : Theme.onSurface
+                                    color: navItem.active ? Theme.fgPrimaryContainer : Theme.fg
                                     Layout.fillWidth: true
                                 }
                             }
@@ -344,7 +344,7 @@ PanelWindow {
                             text: "Close (Esc)"
                             font.family: Theme.fontFamily
                             font.pixelSize: Theme.fontSizeXs
-                            color: Theme.onSurfaceVariant
+                            color: Theme.fgMuted
                         }
 
                         MouseArea {
@@ -386,7 +386,7 @@ PanelWindow {
                             font.family: Theme.fontFamily
                             font.pixelSize: Theme.fontSizeXl
                             font.weight: Font.Bold
-                            color: Theme.onSurface
+                            color: Theme.fg
                         }
                         Item { Layout.fillWidth: true }
                         Rectangle {
@@ -401,7 +401,7 @@ PanelWindow {
                                 text: "Syncing colors..."
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.fontSizeXs
-                                color: Theme.onTertiaryContainer
+                                color: Theme.fgTertiaryContainer
                             }
                         }
                     }
@@ -430,13 +430,13 @@ PanelWindow {
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeSm
                                             font.weight: Font.Medium
-                                            color: Theme.onSurface
+                                            color: Theme.fg
                                         }
                                         Text {
                                             text: "Runs matugen 4.2.0 when applying images or videos"
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeXs
-                                            color: Theme.onSurfaceVariant
+                                            color: Theme.fgMuted
                                         }
                                     }
                                     TogglePill {
@@ -457,13 +457,13 @@ PanelWindow {
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeSm
                                             font.weight: Font.Medium
-                                            color: Theme.onSurface
+                                            color: Theme.fg
                                         }
                                         Text {
                                             text: "Applies to the top bar and desktop clock widget"
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeXs
-                                            color: Theme.onSurfaceVariant
+                                            color: Theme.fgMuted
                                         }
                                     }
                                     TogglePill {
@@ -481,7 +481,7 @@ PanelWindow {
                                         text: "Config file"
                                         font.family: Theme.fontFamily
                                         font.pixelSize: Theme.fontSizeSm
-                                        color: Theme.onSurfaceVariant
+                                        color: Theme.fgMuted
                                         Layout.fillWidth: true
                                     }
                                     Text {
@@ -501,7 +501,7 @@ PanelWindow {
                                     font.family: Theme.fontFamily
                                     font.pixelSize: Theme.fontSizeSm
                                     font.weight: Font.Bold
-                                    color: Theme.onSurface
+                                    color: Theme.fg
                                 }
 
                                 GridLayout {
@@ -512,12 +512,12 @@ PanelWindow {
 
                                     Repeater {
                                         model: [
-                                            { label: "Primary",   c: Theme.primary,             fg: Theme.onPrimary },
-                                            { label: "Secondary", c: Theme.secondary,           fg: Theme.onSecondary },
-                                            { label: "Tertiary",  c: Theme.tertiary,            fg: Theme.onTertiary },
-                                            { label: "Surface",   c: Theme.surfaceContainer,    fg: Theme.onSurface },
-                                            { label: "Elevated",  c: Theme.surfaceContainerHigh, fg: Theme.onSurface },
-                                            { label: "Error",     c: Theme.error,               fg: Theme.onError }
+                                            { label: "Primary",   c: Theme.primary,             fg: Theme.fgPrimary },
+                                            { label: "Secondary", c: Theme.secondary,           fg: Theme.fgSecondary },
+                                            { label: "Tertiary",  c: Theme.tertiary,            fg: Theme.fgTertiary },
+                                            { label: "Surface",   c: Theme.surfaceContainer,    fg: Theme.fg },
+                                            { label: "Elevated",  c: Theme.surfaceContainerHigh, fg: Theme.fg },
+                                            { label: "Error",     c: Theme.error,               fg: Theme.fgError }
                                         ]
 
                                         Rectangle {
@@ -548,7 +548,7 @@ PanelWindow {
                                         text: "Color scheme"
                                         font.family: Theme.fontFamily
                                         font.pixelSize: Theme.fontSizeSm
-                                        color: Theme.onSurface
+                                        color: Theme.fg
                                         Layout.fillWidth: true
                                     }
                                     Row {
@@ -568,7 +568,7 @@ PanelWindow {
                                                     text: parent.modelData.replace("scheme-", "")
                                                     font.family: Theme.fontFamily
                                                     font.pixelSize: Theme.fontSizeXs
-                                                    color: parent.sel ? Theme.onPrimary : Theme.onSurface
+                                                    color: parent.sel ? Theme.fgPrimary : Theme.fg
                                                 }
                                                 MouseArea {
                                                     anchors.fill: parent
@@ -590,7 +590,7 @@ PanelWindow {
                                         text: "Font family"
                                         font.family: Theme.fontFamily
                                         font.pixelSize: Theme.fontSizeSm
-                                        color: Theme.onSurfaceVariant
+                                        color: Theme.fgMuted
                                         Layout.fillWidth: true
                                     }
                                     Text {
@@ -607,14 +607,14 @@ PanelWindow {
                                         text: "Top bar height"
                                         font.family: Theme.fontFamily
                                         font.pixelSize: Theme.fontSizeSm
-                                        color: Theme.onSurfaceVariant
+                                        color: Theme.fgMuted
                                         Layout.fillWidth: true
                                     }
                                     Text {
                                         text: Config.barHeight + " px (Iris compact)"
                                         font.family: Theme.fontFamily
                                         font.pixelSize: Theme.fontSizeSm
-                                        color: Theme.onSurface
+                                        color: Theme.fg
                                     }
                                 }
                             }
@@ -642,7 +642,7 @@ PanelWindow {
                                             verticalAlignment: TextInput.AlignVCenter
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeXs
-                                            color: Theme.onSurface
+                                            color: Theme.fg
                                             clip: true
                                             text: Config.wallpaperPath
                                             onAccepted: Wallpaper.apply(text.trim())
@@ -660,7 +660,7 @@ PanelWindow {
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeXs
                                             font.weight: Font.Bold
-                                            color: Theme.onPrimary
+                                            color: Theme.fgPrimary
                                         }
                                         MouseArea {
                                             anchors.fill: parent
@@ -681,7 +681,7 @@ PanelWindow {
                                             text: "Reload Colors"
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeXs
-                                            color: Theme.onSurface
+                                            color: Theme.fg
                                         }
                                         MouseArea {
                                             anchors.fill: parent
@@ -695,7 +695,7 @@ PanelWindow {
                                     text: "Supports static images (.png, .jpg, .webp) and silent looping videos (.mp4, .webm, .mkv, .gif) via mpvpaper."
                                     font.family: Theme.fontFamily
                                     font.pixelSize: Theme.fontSizeXs
-                                    color: Theme.onSurfaceVariant
+                                    color: Theme.fgMuted
                                     wrapMode: Text.Wrap
                                     Layout.fillWidth: true
                                 }
@@ -758,7 +758,7 @@ PanelWindow {
                                                     font.family: Theme.fontFamily
                                                     font.pixelSize: 9
                                                     font.weight: Font.Bold
-                                                    color: Theme.onTertiary
+                                                    color: Theme.fgTertiary
                                                 }
                                             }
 
@@ -777,7 +777,7 @@ PanelWindow {
                                                     text: wpCard.modelData.name
                                                     font.family: Theme.fontFamily
                                                     font.pixelSize: Theme.fontSizeXs
-                                                    color: wpCard.active ? Theme.primary : Theme.onSurface
+                                                    color: wpCard.active ? Theme.primary : Theme.fg
                                                 }
                                             }
 
@@ -806,13 +806,13 @@ PanelWindow {
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeSm
                                             font.weight: Font.Bold
-                                            color: Theme.onSurface
+                                            color: Theme.fg
                                         }
                                         Text {
                                             text: "WlrLayer.Bottom desktop clock tinted to wallpaper"
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeXs
-                                            color: Theme.onSurfaceVariant
+                                            color: Theme.fgMuted
                                         }
                                     }
                                     TogglePill {
@@ -831,7 +831,7 @@ PanelWindow {
                                         text: "Presets:"
                                         font.family: Theme.fontFamily
                                         font.pixelSize: Theme.fontSizeXs
-                                        color: Theme.onSurfaceVariant
+                                        color: Theme.fgMuted
                                     }
                                     Repeater {
                                         model: [
@@ -851,7 +851,7 @@ PanelWindow {
                                                 text: parent.modelData.label
                                                 font.family: Theme.fontFamily
                                                 font.pixelSize: Theme.fontSizeXs
-                                                color: Theme.onSurface
+                                                color: Theme.fg
                                             }
                                             MouseArea {
                                                 anchors.fill: parent
@@ -886,13 +886,13 @@ PanelWindow {
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeSm
                                             font.weight: Font.Bold
-                                            color: Theme.onSurface
+                                            color: Theme.fg
                                         }
                                         Text {
                                             text: "Smooth cava-driven wave (SUPER + M)"
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeXs
-                                            color: Theme.onSurfaceVariant
+                                            color: Theme.fgMuted
                                         }
                                     }
                                     TogglePill {
@@ -910,7 +910,7 @@ PanelWindow {
                                         text: "Idle breathing wave"
                                         font.family: Theme.fontFamily
                                         font.pixelSize: Theme.fontSizeSm
-                                        color: Theme.onSurface
+                                        color: Theme.fg
                                         Layout.fillWidth: true
                                     }
                                     TogglePill {
@@ -928,7 +928,7 @@ PanelWindow {
                                         text: "Wallpaper gradient fill"
                                         font.family: Theme.fontFamily
                                         font.pixelSize: Theme.fontSizeSm
-                                        color: Theme.onSurface
+                                        color: Theme.fg
                                         Layout.fillWidth: true
                                     }
                                     TogglePill {
@@ -946,7 +946,7 @@ PanelWindow {
                                         text: "Bar resolution"
                                         font.family: Theme.fontFamily
                                         font.pixelSize: Theme.fontSizeSm
-                                        color: Theme.onSurface
+                                        color: Theme.fg
                                         Layout.fillWidth: true
                                     }
                                     Row {
@@ -965,7 +965,7 @@ PanelWindow {
                                                     text: parent.modelData
                                                     font.family: Theme.fontFamily
                                                     font.pixelSize: Theme.fontSizeXs
-                                                    color: parent.sel ? Theme.onPrimary : Theme.onSurface
+                                                    color: parent.sel ? Theme.fgPrimary : Theme.fg
                                                 }
                                                 MouseArea {
                                                     anchors.fill: parent
@@ -991,7 +991,7 @@ PanelWindow {
                                         font.family: Theme.fontFamily
                                         font.pixelSize: Theme.fontSizeSm
                                         font.weight: Font.Bold
-                                        color: Theme.onSurface
+                                        color: Theme.fg
                                         Layout.fillWidth: true
                                     }
                                     Text {
@@ -1014,7 +1014,7 @@ PanelWindow {
                                         implicitHeight: 28
                                         radius: Theme.radiusPill
                                         color: Theme.surfaceContainerHigh
-                                        Text { anchors.centerIn: parent; text: "-"; color: Theme.onSurface; font.family: Theme.fontFamily }
+                                        Text { anchors.centerIn: parent; text: "-"; color: Theme.fg; font.family: Theme.fontFamily }
                                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Audio.adjustVolume(-5) }
                                     }
                                     Rectangle {
@@ -1039,7 +1039,7 @@ PanelWindow {
                                         implicitHeight: 28
                                         radius: Theme.radiusPill
                                         color: Theme.surfaceContainerHigh
-                                        Text { anchors.centerIn: parent; text: "+"; color: Theme.onSurface; font.family: Theme.fontFamily }
+                                        Text { anchors.centerIn: parent; text: "+"; color: Theme.fg; font.family: Theme.fontFamily }
                                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: Audio.adjustVolume(5) }
                                     }
                                 }
@@ -1048,7 +1048,7 @@ PanelWindow {
                                     text: "Output Sinks"
                                     font.family: Theme.fontFamily
                                     font.pixelSize: Theme.fontSizeXs
-                                    color: Theme.onSurfaceVariant
+                                    color: Theme.fgMuted
                                 }
 
                                 Repeater {
@@ -1067,13 +1067,13 @@ PanelWindow {
                                             Text {
                                                 text: isCurrent ? "󰄬" : "󰓃"
                                                 font.family: Theme.fontFamily
-                                                color: isCurrent ? Theme.onPrimaryContainer : Theme.onSurfaceVariant
+                                                color: isCurrent ? Theme.fgPrimaryContainer : Theme.fgMuted
                                             }
                                             Text {
                                                 text: modelData.nickname || modelData.description || modelData.name
                                                 font.family: Theme.fontFamily
                                                 font.pixelSize: Theme.fontSizeXs
-                                                color: isCurrent ? Theme.onPrimaryContainer : Theme.onSurface
+                                                color: isCurrent ? Theme.fgPrimaryContainer : Theme.fg
                                                 Layout.fillWidth: true
                                                 elide: Text.ElideRight
                                             }
@@ -1099,13 +1099,13 @@ PanelWindow {
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeSm
                                             font.weight: Font.Bold
-                                            color: Theme.onSurface
+                                            color: Theme.fg
                                         }
                                         Text {
                                             text: Config.notificationSoundEnabled ? "Enabled (pw-play / paplay / ffplay)" : "Muted"
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeXs
-                                            color: Theme.onSurfaceVariant
+                                            color: Theme.fgMuted
                                         }
                                     }
                                     TogglePill {
@@ -1137,7 +1137,7 @@ PanelWindow {
                                             verticalAlignment: TextInput.AlignVCenter
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeXs
-                                            color: Theme.onSurface
+                                            color: Theme.fg
                                             clip: true
                                             text: Config.notificationSoundPath
                                             onAccepted: {
@@ -1159,7 +1159,7 @@ PanelWindow {
                                             text: "Apply"
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeXs
-                                            color: Theme.onSurface
+                                            color: Theme.fg
                                         }
                                         MouseArea {
                                             anchors.fill: parent
@@ -1182,7 +1182,7 @@ PanelWindow {
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeXs
                                             font.weight: Font.Bold
-                                            color: Theme.onPrimary
+                                            color: Theme.fgPrimary
                                         }
                                         MouseArea {
                                             anchors.fill: parent
@@ -1219,7 +1219,7 @@ PanelWindow {
                                                 text: parent.modelData.name
                                                 font.family: Theme.fontFamily
                                                 font.pixelSize: Theme.fontSizeXs
-                                                color: parent.sel ? Theme.onPrimaryContainer : Theme.onSurface
+                                                color: parent.sel ? Theme.fgPrimaryContainer : Theme.fg
                                             }
 
                                             MouseArea {
@@ -1265,7 +1265,7 @@ PanelWindow {
                                                 text: "Scale: " + modelData.scale + "   •   Reserved: [" + (modelData.reserved ? modelData.reserved.join(", ") : "") + "]"
                                                 font.family: Theme.fontFamily
                                                 font.pixelSize: Theme.fontSizeXs
-                                                color: Theme.onSurfaceVariant
+                                                color: Theme.fgMuted
                                             }
                                         }
                                     }
@@ -1301,7 +1301,7 @@ PanelWindow {
                                             text: modelData.desc
                                             font.family: Theme.fontFamily
                                             font.pixelSize: Theme.fontSizeXs
-                                            color: Theme.onSurface
+                                            color: Theme.fg
                                             Layout.fillWidth: true
                                         }
                                     }
@@ -1339,7 +1339,7 @@ PanelWindow {
                                                     text: modelData.icon + "  " + modelData.label
                                                     font.family: Theme.fontFamily
                                                     font.pixelSize: Theme.fontSizeXs
-                                                    color: Theme.onSurfaceVariant
+                                                    color: Theme.fgMuted
                                                 }
                                                 Text {
                                                     anchors.horizontalCenter: parent.horizontalCenter

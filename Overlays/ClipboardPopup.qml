@@ -125,7 +125,7 @@ PanelWindow {
                                 text: "Clear All"
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.fontSizeXs
-                                color: clearMouse.containsMouse ? Theme.onErrorContainer : Theme.error
+                                color: clearMouse.containsMouse ? Theme.fgErrorContainer : Theme.error
                             }
 
                             MouseArea {
@@ -162,7 +162,7 @@ PanelWindow {
                                 text: "󰍉"
                                 font.family: Theme.fontFamily
                                 font.pixelSize: 13
-                                color: Theme.onSurfaceVariant
+                                color: Theme.fgMuted
                             }
 
                             TextInput {
@@ -172,7 +172,7 @@ PanelWindow {
                                 verticalAlignment: TextInput.AlignVCenter
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.fontSizeXs
-                                color: Theme.onSurface
+                                color: Theme.fg
                                 clip: true
                                 onTextChanged: win.query = text
                                 Keys.onEscapePressed: win.close()
@@ -194,7 +194,7 @@ PanelWindow {
                                 text: "󰅌"
                                 font.family: Theme.fontFamily
                                 font.pixelSize: 32
-                                color: Theme.onSurfaceVariant
+                                color: Theme.fgMuted
                             }
                             Text {
                                 anchors.horizontalCenter: parent.horizontalCenter
@@ -202,7 +202,7 @@ PanelWindow {
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.fontSizeSm
                                 font.weight: Font.Bold
-                                color: Theme.onSurface
+                                color: Theme.fg
                             }
                             Rectangle {
                                 anchors.horizontalCenter: parent.horizontalCenter
@@ -227,7 +227,7 @@ PanelWindow {
                             text: win.query ? "No matching clips" : "Clipboard history is empty"
                             font.family: Theme.fontFamily
                             font.pixelSize: Theme.fontSizeXs
-                            color: Theme.onSurfaceVariant
+                            color: Theme.fgMuted
                         }
 
                         ListView {
@@ -266,7 +266,7 @@ PanelWindow {
                                             font.family: Theme.fontFamily
                                             font.pixelSize: 9
                                             font.weight: Font.Bold
-                                            color: Theme.onTertiaryContainer
+                                            color: Theme.fgTertiaryContainer
                                         }
                                     }
 
@@ -278,7 +278,7 @@ PanelWindow {
                                         elide: Text.ElideRight
                                         font.family: Theme.fontFamily
                                         font.pixelSize: Theme.fontSizeXs
-                                        color: Theme.onSurface
+                                        color: Theme.fg
                                     }
 
                                     Rectangle {
@@ -293,7 +293,7 @@ PanelWindow {
                                             text: "󰆴"
                                             font.family: Theme.fontFamily
                                             font.pixelSize: 12
-                                            color: delMouse.containsMouse ? Theme.onErrorContainer : Theme.onSurfaceVariant
+                                            color: delMouse.containsMouse ? Theme.fgErrorContainer : Theme.fgMuted
                                         }
 
                                         MouseArea {

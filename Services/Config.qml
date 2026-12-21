@@ -14,7 +14,7 @@ Singleton {
     property string colorMode: "dark"
     property string schemeType: "scheme-tonal-spot"
     property bool autoColorSync: true
-    property int barHeight: 36
+    property int barHeight: 42
     property int osdTimeout: 1800
     property int notificationTimeout: 5000
     property bool notificationSoundEnabled: true

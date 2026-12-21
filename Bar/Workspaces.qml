@@ -52,8 +52,8 @@ RowLayout {
                 font.pixelSize: Theme.fontSizeXs
                 font.weight: pill.isActive ? Font.Bold : Font.Medium
                 color: pill.isActive
-                    ? Theme.onPrimary
-                    : (pill.isOccupied ? Theme.onSurface : Theme.onSurfaceVariant)
+                    ? Theme.fgPrimary
+                    : (pill.isOccupied ? Theme.fg : Theme.fgMuted)
             }
 
             MouseArea {

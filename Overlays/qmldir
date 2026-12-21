@@ -1,3 +1,5 @@
 ClipboardPopup 1.0 ClipboardPopup.qml
 Osd 1.0 Osd.qml
 Notifications 1.0 Notifications.qml
+NetworkPopup 1.0 NetworkPopup.qml
+AudioPopup 1.0 AudioPopup.qml

@@ -3,9 +3,11 @@
   "colorMode": "dark",
   "schemeType": "scheme-tonal-spot",
   "autoColorSync": true,
-  "barHeight": 36,
+  "barHeight": 42,
   "osdTimeout": 1800,
   "notificationTimeout": 5000,
+  "notificationSoundEnabled": true,
+  "notificationSoundPath": "/usr/share/sounds/freedesktop/stereo/message-new-instant.oga",
   "widgets": {
     "clock": {
       "enabled": true,
@@ -14,7 +16,7 @@
       "format24h": false
     },
     "visualizer": {
-      "enabled": true,
+      "enabled": false,
       "x": 86,
       "y": 660,
       "width": 1280,

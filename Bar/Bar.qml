@@ -17,8 +17,8 @@ PanelWindow {
         left: true
         right: true
     }
-    implicitHeight: Config.barHeight
-    exclusiveZone: Config.barHeight
+    implicitHeight: 42
+    exclusiveZone: 42
     color: "transparent"
 
     property string clockTime: ""
@@ -38,33 +38,33 @@ PanelWindow {
         onTriggered: bar.updateClock()
     }
 
-    Rectangle {
-        id: barBg
+    Item {
         anchors.fill: parent
-        anchors.topMargin: 3
-        anchors.leftMargin: 8
-        anchors.rightMargin: 8
+        anchors.topMargin: 6
+        anchors.leftMargin: 10
+        anchors.rightMargin: 10
         anchors.bottomMargin: 2
-        radius: Theme.radiusPill
-        color: Qt.rgba(Theme.surfaceContainerLowest.r, Theme.surfaceContainerLowest.g, Theme.surfaceContainerLowest.b, 0.86)
-        border.width: 1
-        border.color: Theme.border
 
-        RowLayout {
-            anchors.fill: parent
-            anchors.leftMargin: 8
-            anchors.rightMargin: 10
-            spacing: 8
+        Rectangle {
+            id: leftIsland
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            height: 34
+            width: leftRow.implicitWidth + 16
+            radius: height / 2
+            color: Qt.rgba(Theme.surfaceContainerLowest.r, Theme.surfaceContainerLowest.g, Theme.surfaceContainerLowest.b, 0.88)
+            border.width: 1
+            border.color: Theme.border
 
             RowLayout {
-                Layout.alignment: Qt.AlignVCenter
+                id: leftRow
+                anchors.centerIn: parent
                 spacing: 6
 
                 Rectangle {
-                    id: quickBtn
                     Layout.preferredWidth: 24
-                    Layout.preferredHeight: 22
-                    radius: Theme.radiusPill
+                    Layout.preferredHeight: 24
+                    radius: 12
                     color: quickMouse.containsMouse ? Theme.primaryContainer : Theme.surfaceContainerHigh
 
                     Text {
@@ -72,7 +72,7 @@ PanelWindow {
                         text: "󰣇"
                         font.family: Theme.fontFamily
                         font.pixelSize: 13
-                        color: quickMouse.containsMouse ? Theme.onPrimaryContainer : Theme.primary
+                        color: quickMouse.containsMouse ? Theme.fgPrimaryContainer : Theme.primary
                     }
 
                     MouseArea {
@@ -82,7 +82,7 @@ PanelWindow {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: {
                             if (bar.shellRoot)
-                                bar.shellRoot.quickSettingsOpen = !bar.shellRoot.quickSettingsOpen;
+                                bar.shellRoot.toggleSettings();
                         }
                     }
                 }
@@ -95,27 +95,78 @@ PanelWindow {
 
                 Workspaces {}
             }
+        }
 
-            Item {
-                Layout.fillWidth: true
-                Layout.fillHeight: true
+        Rectangle {
+            id: centerIsland
+            anchors.centerIn: parent
+            height: 34
+            width: Math.min(Math.max(centerRow.implicitWidth + 28, 170), parent.width - leftIsland.width - rightIsland.width - 28)
+            radius: height / 2
+            color: Qt.rgba(Theme.surfaceContainerLowest.r, Theme.surfaceContainerLowest.g, Theme.surfaceContainerLowest.b, 0.88)
+            border.width: 1
+            border.color: centerMouse.containsMouse ? Theme.primary : Theme.border
+
+            RowLayout {
+                id: centerRow
+                anchors.centerIn: parent
+                spacing: 8
+                width: Math.min(implicitWidth, parent.width - 20)
 
                 Text {
-                    anchors.centerIn: parent
-                    width: Math.min(parent.width - 16, implicitWidth)
+                    text: bar.clockTime
+                    font.family: Theme.fontFamily
+                    font.pixelSize: Theme.fontSizeSm
+                    font.weight: Font.Bold
+                    color: Theme.primary
+                }
+
+                Rectangle {
+                    Layout.preferredWidth: 4
+                    Layout.preferredHeight: 4
+                    radius: 2
+                    color: Theme.secondary
+                }
+
+                Text {
                     elide: Text.ElideRight
                     text: (Hyprland.activeToplevel && Hyprland.activeToplevel.title)
                         ? Hyprland.activeToplevel.title
-                        : (bar.clockDate + "  •  " + bar.clockTime)
+                        : bar.clockDate
                     font.family: Theme.fontFamily
-                    font.pixelSize: Theme.fontSizeSm
+                    font.pixelSize: Theme.fontSizeXs
                     font.weight: Font.Medium
-                    color: Theme.onSurfaceVariant
+                    color: Theme.fg
+                    Layout.maximumWidth: 260
                 }
             }
 
+            MouseArea {
+                id: centerMouse
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                onClicked: {
+                    if (bar.shellRoot)
+                        bar.shellRoot.toggleSettings();
+                }
+            }
+        }
+
+        Rectangle {
+            id: rightIsland
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            height: 34
+            width: rightRow.implicitWidth + 16
+            radius: height / 2
+            color: Qt.rgba(Theme.surfaceContainerLowest.r, Theme.surfaceContainerLowest.g, Theme.surfaceContainerLowest.b, 0.88)
+            border.width: 1
+            border.color: Theme.border
+
             RowLayout {
-                Layout.alignment: Qt.AlignVCenter
+                id: rightRow
+                anchors.centerIn: parent
                 spacing: 6
 
                 SysTray {
@@ -123,10 +174,9 @@ PanelWindow {
                 }
 
                 Rectangle {
-                    id: clipBtn
                     Layout.preferredWidth: 24
-                    Layout.preferredHeight: 22
-                    radius: Theme.radiusPill
+                    Layout.preferredHeight: 24
+                    radius: 12
                     color: clipMouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainer
 
                     Text {
@@ -134,7 +184,7 @@ PanelWindow {
                         text: "󰅌"
                         font.family: Theme.fontFamily
                         font.pixelSize: 12
-                        color: clipMouse.containsMouse ? Theme.primary : Theme.onSurface
+                        color: clipMouse.containsMouse ? Theme.primary : Theme.fg
                     }
 
                     MouseArea {
@@ -144,17 +194,18 @@ PanelWindow {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: {
                             if (bar.shellRoot)
-                                bar.shellRoot.clipboardOpen = !bar.shellRoot.clipboardOpen;
+                                bar.shellRoot.toggleClipboard();
                         }
                     }
                 }
 
                 Rectangle {
-                    id: audioPill
-                    Layout.preferredHeight: 22
+                    Layout.preferredHeight: 24
                     Layout.preferredWidth: audioRow.implicitWidth + 14
-                    radius: Theme.radiusPill
-                    color: audioMouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainer
+                    radius: 12
+                    color: (bar.shellRoot && bar.shellRoot.audioOpen)
+                        ? Theme.primaryContainer
+                        : (audioMouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainer)
 
                     RowLayout {
                         id: audioRow
@@ -165,13 +216,16 @@ PanelWindow {
                             text: Audio.icon()
                             font.family: Theme.fontFamily
                             font.pixelSize: 12
-                            color: Audio.muted ? Theme.error : Theme.primary
+                            color: Audio.muted
+                                ? Theme.error
+                                : ((bar.shellRoot && bar.shellRoot.audioOpen) ? Theme.fgPrimaryContainer : Theme.primary)
                         }
                         Text {
                             text: Audio.muted ? "Mute" : Audio.volumePercent + "%"
                             font.family: Theme.fontFamily
                             font.pixelSize: Theme.fontSizeXs
-                            color: Theme.onSurface
+                            font.weight: Font.Medium
+                            color: (bar.shellRoot && bar.shellRoot.audioOpen) ? Theme.fgPrimaryContainer : Theme.fg
                         }
                     }
 
@@ -183,9 +237,9 @@ PanelWindow {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: mouse => {
                             if (mouse.button === Qt.RightButton)
-                                Audio.cycleSink();
-                            else
                                 Audio.toggleMute();
+                            else if (bar.shellRoot)
+                                bar.shellRoot.toggleAudioPopup();
                         }
                         onWheel: wheel => {
                             Audio.adjustVolume(wheel.angleDelta.y > 0 ? 5 : -5);
@@ -194,11 +248,12 @@ PanelWindow {
                 }
 
                 Rectangle {
-                    id: netPill
-                    Layout.preferredHeight: 22
-                    Layout.preferredWidth: netRow.implicitWidth + 12
-                    radius: Theme.radiusPill
-                    color: netMouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainer
+                    Layout.preferredHeight: 24
+                    Layout.preferredWidth: netRow.implicitWidth + 14
+                    radius: 12
+                    color: (bar.shellRoot && bar.shellRoot.networkOpen)
+                        ? Theme.primaryContainer
+                        : (netMouse.containsMouse ? Theme.surfaceContainerHighest : Theme.surfaceContainer)
 
                     RowLayout {
                         id: netRow
@@ -209,13 +264,18 @@ PanelWindow {
                             text: Network.icon()
                             font.family: Theme.fontFamily
                             font.pixelSize: 12
-                            color: Network.connected ? Theme.secondary : Theme.onSurfaceVariant
+                            color: (bar.shellRoot && bar.shellRoot.networkOpen)
+                                ? Theme.fgPrimaryContainer
+                                : (Network.connected ? Theme.secondary : Theme.fgMuted)
                         }
                         Text {
-                            text: Network.connected ? (Network.connectionType === "ethernet" ? "ETH" : (Network.signalStrength + "%")) : "Off"
+                            text: Network.connected
+                                ? (Network.connectionType === "ethernet" ? "ETH" : (Network.signalStrength + "%"))
+                                : "Off"
                             font.family: Theme.fontFamily
                             font.pixelSize: Theme.fontSizeXs
-                            color: Theme.onSurface
+                            font.weight: Font.Medium
+                            color: (bar.shellRoot && bar.shellRoot.networkOpen) ? Theme.fgPrimaryContainer : Theme.fg
                         }
                     }
 
@@ -224,16 +284,18 @@ PanelWindow {
                         anchors.fill: parent
                         hoverEnabled: true
                         cursorShape: Qt.PointingHandCursor
-                        onClicked: Network.toggleWifi()
+                        onClicked: {
+                            if (bar.shellRoot)
+                                bar.shellRoot.toggleNetworkPopup();
+                        }
                     }
                 }
 
                 Rectangle {
-                    id: batPill
                     visible: SystemState.hasBattery
-                    Layout.preferredHeight: 22
-                    Layout.preferredWidth: batRow.implicitWidth + 12
-                    radius: Theme.radiusPill
+                    Layout.preferredHeight: 24
+                    Layout.preferredWidth: batRow.implicitWidth + 14
+                    radius: 12
                     color: Theme.surfaceContainer
 
                     RowLayout {
@@ -251,36 +313,8 @@ PanelWindow {
                             text: SystemState.batteryPercent + "%"
                             font.family: Theme.fontFamily
                             font.pixelSize: Theme.fontSizeXs
-                            color: SystemState.lowBattery ? Theme.error : Theme.onSurface
-                        }
-                    }
-                }
-
-                Rectangle {
-                    id: clockPill
-                    Layout.preferredHeight: 22
-                    Layout.preferredWidth: clockText.implicitWidth + 16
-                    radius: Theme.radiusPill
-                    color: clockMouse.containsMouse ? Theme.primaryContainer : Theme.surfaceContainerHigh
-
-                    Text {
-                        id: clockText
-                        anchors.centerIn: parent
-                        text: bar.clockTime
-                        font.family: Theme.fontFamily
-                        font.pixelSize: Theme.fontSizeXs
-                        font.weight: Font.Bold
-                        color: clockMouse.containsMouse ? Theme.onPrimaryContainer : Theme.onSurface
-                    }
-
-                    MouseArea {
-                        id: clockMouse
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            if (bar.shellRoot)
-                                bar.shellRoot.settingsOpen = !bar.shellRoot.settingsOpen;
+                            font.weight: Font.Medium
+                            color: SystemState.lowBattery ? Theme.error : Theme.fg
                         }
                     }
                 }

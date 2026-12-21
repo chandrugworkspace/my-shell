@@ -157,7 +157,7 @@ Item {
                                 text: "󰅖"
                                 font.family: Theme.fontFamily
                                 font.pixelSize: 12
-                                color: Theme.onSurfaceVariant
+                                color: Theme.fgMuted
                                 MouseArea {
                                     anchors.fill: parent
                                     cursorShape: Qt.PointingHandCursor
@@ -173,7 +173,7 @@ Item {
                             font.family: Theme.fontFamily
                             font.pixelSize: Theme.fontSizeSm
                             font.weight: Font.Bold
-                            color: Theme.onSurface
+                            color: Theme.fg
                         }
 
                         Text {
@@ -185,7 +185,7 @@ Item {
                             elide: Text.ElideRight
                             font.family: Theme.fontFamily
                             font.pixelSize: Theme.fontSizeXs
-                            color: Theme.onSurfaceVariant
+                            color: Theme.fgMuted
                         }
                     }
                 }

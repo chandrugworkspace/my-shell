@@ -101,7 +101,7 @@ PanelWindow {
                 font.pixelSize: Theme.fontSizeMd
                 font.weight: Font.Medium
                 font.letterSpacing: 1.2
-                color: Theme.onSurface
+                color: Theme.fg
             }
         }
     }

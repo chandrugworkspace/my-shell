@@ -107,7 +107,7 @@ PanelWindow {
                 font.family: Theme.fontFamily
                 font.pixelSize: Theme.fontSizeXs
                 font.weight: Font.Bold
-                color: win.osdMuted ? Theme.error : Theme.onSurface
+                color: win.osdMuted ? Theme.error : Theme.fg
             }
         }
     }

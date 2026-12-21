@@ -141,7 +141,7 @@ PanelWindow {
                         verticalAlignment: TextInput.AlignVCenter
                         font.family: Theme.fontFamily
                         font.pixelSize: Theme.fontSizeMd
-                        color: Theme.onSurface
+                        color: Theme.fg
                         clip: true
                         onTextChanged: {
                             win.query = text;
@@ -207,7 +207,7 @@ PanelWindow {
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.fontSizeSm
                                 font.weight: appRow.selected ? Font.Bold : Font.Medium
-                                color: appRow.selected ? Theme.onPrimaryContainer : Theme.onSurface
+                                color: appRow.selected ? Theme.fgPrimaryContainer : Theme.fg
                                 elide: Text.ElideRight
                                 width: parent.width
                             }
@@ -216,7 +216,7 @@ PanelWindow {
                                 text: appRow.modelData.genericName || appRow.modelData.comment || ""
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.fontSizeXs
-                                color: appRow.selected ? Theme.onPrimaryContainer : Theme.onSurfaceVariant
+                                color: appRow.selected ? Theme.fgPrimaryContainer : Theme.fgMuted
                                 opacity: 0.8
                                 elide: Text.ElideRight
                                 width: parent.width
