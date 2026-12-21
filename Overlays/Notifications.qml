@@ -11,7 +11,6 @@ Item {
     id: root
 
     property var shellRoot: null
-
     property var activeList: []
     property real lastSoundMs: 0
 
@@ -38,6 +37,40 @@ Item {
         root.playSound(true);
     }
 
+    function removeEntry(entry) {
+        if (!entry)
+            return false;
+        const copy = [];
+        let found = false;
+        for (let i = 0; i < root.activeList.length; i++) {
+            if (root.activeList[i] === entry)
+                found = true;
+            else
+                copy.push(root.activeList[i]);
+        }
+        if (found)
+            root.activeList = copy;
+        return found;
+    }
+
+    function dismiss(entry) {
+        if (!entry)
+            return;
+        root.removeEntry(entry);
+        if (entry.alreadyClosed)
+            return;
+        entry.alreadyClosed = true;
+        const n = entry.notif;
+        entry.notif = null;
+        if (n) {
+            try {
+                n.tracked = false;
+                n.dismiss();
+            } catch (e) {
+            }
+        }
+    }
+
     Process {
         id: soundProc
     }
@@ -54,29 +87,36 @@ Item {
             n.tracked = true;
             const entry = {
                 notif: n,
+                alreadyClosed: false,
                 summary: n.summary || "Notification",
                 body: n.body || "",
                 appName: n.appName || "",
                 urgency: n.urgency
             };
+            n.closed.connect(() => {
+                entry.alreadyClosed = true;
+                entry.notif = null;
+                root.removeEntry(entry);
+            });
             const copy = root.activeList.slice();
             copy.unshift(entry);
-            if (copy.length > 5)
-                copy.pop();
+            if (copy.length > 5) {
+                const dropped = copy.pop();
+                if (dropped && !dropped.alreadyClosed) {
+                    dropped.alreadyClosed = true;
+                    const dn = dropped.notif;
+                    dropped.notif = null;
+                    if (dn) {
+                        try {
+                            dn.tracked = false;
+                        } catch (e) {
+                        }
+                    }
+                }
+            }
             root.activeList = copy;
             root.playSound(false);
         }
-    }
-
-    function dismiss(entry) {
-        if (entry && entry.notif)
-            entry.notif.dismiss();
-        const copy = [];
-        for (let i = 0; i < root.activeList.length; i++) {
-            if (root.activeList[i] !== entry)
-                copy.push(root.activeList[i]);
-        }
-        root.activeList = copy;
     }
 
     PanelWindow {
@@ -96,8 +136,8 @@ Item {
             right: 12
         }
 
-        implicitWidth: 340
-        implicitHeight: Math.max(80, stackCol.implicitHeight + 8)
+        implicitWidth: 356
+        implicitHeight: Math.max(80, stackCol.implicitHeight + 12)
         color: "transparent"
 
         ColumnLayout {
@@ -114,26 +154,31 @@ Item {
                     id: card
                     required property var modelData
                     readonly property bool critical: modelData.urgency === NotificationUrgency.Critical
+                    property bool dismissed: false
 
                     Layout.fillWidth: true
-                    implicitHeight: cardCol.implicitHeight + 20
+                    implicitHeight: cardCol.implicitHeight + 22
                     radius: Theme.radiusLg
-                    color: Qt.rgba(Theme.surfaceContainerLowest.r, Theme.surfaceContainerLowest.g, Theme.surfaceContainerLowest.b, 0.94)
+                    color: Qt.rgba(Theme.surfaceContainerLowest.r, Theme.surfaceContainerLowest.g, Theme.surfaceContainerLowest.b, 0.98)
                     border.width: 1
                     border.color: critical ? Theme.error : Theme.borderStrong
 
                     Timer {
+                        id: dismissTimer
                         interval: Config.notificationTimeout
-                        running: !card.critical
-                        onTriggered: root.dismiss(card.modelData)
+                        running: !card.critical && !card.dismissed && !card.modelData.alreadyClosed
+                        onTriggered: {
+                            card.dismissed = true;
+                            root.dismiss(card.modelData);
+                        }
                     }
 
                     Rectangle {
                         anchors.left: parent.left
                         anchors.top: parent.top
                         anchors.bottom: parent.bottom
-                        anchors.margins: 8
-                        width: 3
+                        anchors.margins: 9
+                        width: 4
                         radius: 2
                         color: card.critical ? Theme.error : Theme.primary
                     }
@@ -143,29 +188,59 @@ Item {
                         anchors.top: parent.top
                         anchors.left: parent.left
                         anchors.right: parent.right
-                        anchors.topMargin: 10
-                        anchors.leftMargin: 20
+                        anchors.topMargin: 11
+                        anchors.leftMargin: 22
                         anchors.rightMargin: 12
-                        spacing: 3
+                        spacing: 4
 
                         RowLayout {
                             Layout.fillWidth: true
+                            spacing: 6
+
                             Text {
                                 text: card.modelData.appName || "System"
                                 font.family: Theme.fontFamily
                                 font.pixelSize: Theme.fontSizeXs
+                                font.weight: Font.Bold
                                 color: card.critical ? Theme.error : Theme.primary
                                 Layout.fillWidth: true
+                                elide: Text.ElideRight
                             }
-                            Text {
-                                text: "󰅖"
-                                font.family: Theme.fontFamily
-                                font.pixelSize: 12
-                                color: Theme.fgMuted
+
+                            Rectangle {
+                                id: closeBtn
+                                z: 10
+                                Layout.preferredWidth: 24
+                                Layout.preferredHeight: 24
+                                radius: 12
+                                color: closeMouse.containsMouse ? Theme.errorContainer : Theme.surfaceContainerHigh
+                                border.width: 1
+                                border.color: closeMouse.containsMouse ? Theme.error : Theme.border
+
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: "󰅖"
+                                    font.family: Theme.fontFamily
+                                    font.pixelSize: 12
+                                    font.weight: Font.Bold
+                                    color: closeMouse.containsMouse ? Theme.fgErrorContainer : Theme.fg
+                                }
+
                                 MouseArea {
+                                    id: closeMouse
                                     anchors.fill: parent
+                                    z: 11
+                                    hoverEnabled: true
+                                    acceptedButtons: Qt.LeftButton
+                                    propagateComposedEvents: false
+                                    preventStealing: true
                                     cursorShape: Qt.PointingHandCursor
-                                    onClicked: root.dismiss(card.modelData)
+                                    onClicked: mouse => {
+                                        mouse.accepted = true;
+                                        card.dismissed = true;
+                                        dismissTimer.stop();
+                                        root.dismiss(card.modelData);
+                                    }
                                 }
                             }
                         }

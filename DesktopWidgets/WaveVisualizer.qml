@@ -10,7 +10,7 @@ PanelWindow {
 
     required property ShellScreen modelData
     screen: modelData
-    visible: Config.visualizerEnabled
+    visible: Config.visualizerEnabled && !SystemState.onBattery
 
     WlrLayershell.layer: WlrLayer.Bottom
     WlrLayershell.namespace: "my-shell-visualizer"
@@ -69,7 +69,7 @@ PanelWindow {
         command: [
             "sh", "-c",
             "printf '[general]\\nbars = %d\\nframerate = %d\\n[input]\\nmethod = pipewire\\nsource = auto\\n[output]\\nmethod = raw\\nraw_target = /dev/stdout\\ndata_format = ascii\\nascii_max_range = 1000\\n' "
-            + win.barCount + " " + Math.max(30, Config.visualizerFps)
+            + win.barCount + " " + Math.min(30, Math.max(15, Config.visualizerFps))
             + " > " + win.cavaConfigPath
         ]
         onExited: (code, status) => {
@@ -105,7 +105,7 @@ PanelWindow {
     }
 
     Timer {
-        interval: Math.max(12, Math.round(1000 / Math.max(30, Config.visualizerFps)))
+        interval: Math.max(33, Math.round(1000 / Math.min(30, Math.max(15, Config.visualizerFps))))
         running: win.visible
         repeat: true
         onTriggered: {
@@ -130,7 +130,7 @@ PanelWindow {
     Canvas {
         id: waveCanvas
         anchors.fill: parent
-        renderTarget: Canvas.FramebufferObject
+        renderTarget: Canvas.Image
         renderStrategy: Canvas.Cooperative
 
         onPaint: {
@@ -141,6 +141,14 @@ PanelWindow {
 
             const n = win.smoothLevels.length;
             if (n < 2)
+                return;
+
+            let peak = 0;
+            for (let i = 0; i < n; i++) {
+                if (win.smoothLevels[i] > peak)
+                    peak = win.smoothLevels[i];
+            }
+            if (peak < 0.01)
                 return;
 
             const baseY = h - 4;

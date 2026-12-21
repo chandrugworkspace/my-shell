@@ -8,6 +8,7 @@ Singleton {
     id: root
 
     readonly property bool hasBattery: UPower.displayDevice !== null && UPower.displayDevice.isPresent
+    readonly property bool onBattery: UPower.onBattery
     readonly property int batteryPercent: {
         if (!root.hasBattery)
             return 100;
@@ -28,6 +29,7 @@ Singleton {
     property real memUsedGb: 0
     property real memTotalGb: 0
     property int tempC: 0
+    property int batteryHealthPercent: 100
 
     property real _prevTotal: 0
     property real _prevIdle: 0
@@ -55,7 +57,7 @@ Singleton {
     }
 
     Timer {
-        interval: 3000
+        interval: 5000
         running: true
         repeat: true
         triggeredOnStart: true
@@ -66,7 +68,7 @@ Singleton {
         id: statsProc
         command: [
             "sh", "-c",
-            "head -n1 /proc/stat; echo '---'; grep -E '^(MemTotal|MemAvailable):' /proc/meminfo; echo '---'; for z in /sys/class/thermal/thermal_zone*; do t=$(cat \"$z/type\" 2>/dev/null); v=$(cat \"$z/temp\" 2>/dev/null); [ -n \"$v\" ] && echo \"$t:$v\"; done | head -n 6"
+            "head -n1 /proc/stat; echo '---'; grep -E '^(MemTotal|MemAvailable):' /proc/meminfo; echo '---'; for z in /sys/class/thermal/thermal_zone*; do t=$(cat \"$z/type\" 2>/dev/null); v=$(cat \"$z/temp\" 2>/dev/null); [ -n \"$v\" ] && echo \"$t:$v\"; done | head -n 6; echo '---'; f=$(cat /sys/class/power_supply/BAT*/energy_full /sys/class/power_supply/BAT*/charge_full 2>/dev/null | head -n1); d=$(cat /sys/class/power_supply/BAT*/energy_full_design /sys/class/power_supply/BAT*/charge_full_design 2>/dev/null | head -n1); echo \"$f:$d\""
         ]
         stdout: StdioCollector {
             onStreamFinished: {
@@ -125,7 +127,42 @@ Singleton {
                     if (best > 0)
                         root.tempC = best;
                 }
+                if (parts.length >= 4) {
+                    const hb = parts[3].trim().split(':');
+                    if (hb.length === 2) {
+                        const full = Number(hb[0]) || 0;
+                        const design = Number(hb[1]) || 0;
+                        if (full > 0 && design > 0)
+                            root.batteryHealthPercent = Math.max(0, Math.min(100, Math.round((full / design) * 100)));
+                    }
+                }
             }
         }
+    }
+
+    property int _savedKbdBrightness: 100
+    property bool _kbdRuleInitialized: false
+
+    function applyKbdBacklightForPower(isOnBattery) {
+        if (isOnBattery) {
+            kbdProc.command = ["sh", "-c", "brightnessctl --device='asus::kbd_backlight' set 0 >/dev/null 2>&1 || true"];
+        } else {
+            kbdProc.command = ["sh", "-c", "brightnessctl --device='asus::kbd_backlight' set " + root._savedKbdBrightness + "% >/dev/null 2>&1 || true"];
+        }
+        kbdProc.running = false;
+        kbdProc.running = true;
+    }
+
+    onOnBatteryChanged: {
+        root.applyKbdBacklightForPower(root.onBattery);
+    }
+
+    Component.onCompleted: {
+        root._kbdRuleInitialized = true;
+        root.applyKbdBacklightForPower(root.onBattery);
+    }
+
+    Process {
+        id: kbdProc
     }
 }

@@ -18,6 +18,9 @@ ShellRoot {
     property bool audioOpen: false
     property bool quickSettingsOpen: false
     property bool dndEnabled: false
+    property bool calendarOpen: false
+    property bool eqOpen: false
+    property bool mediaOpen: false
 
     function closeAllPopups() {
         root.launcherOpen = false;
@@ -26,6 +29,9 @@ ShellRoot {
         root.networkOpen = false;
         root.audioOpen = false;
         root.quickSettingsOpen = false;
+        root.calendarOpen = false;
+        root.eqOpen = false;
+        root.mediaOpen = false;
     }
 
     function toggleSettings() {
@@ -50,6 +56,24 @@ ShellRoot {
         const next = !root.networkOpen;
         root.closeAllPopups();
         root.networkOpen = next;
+    }
+
+    function toggleMediaPopup() {
+        const next = !root.mediaOpen;
+        root.closeAllPopups();
+        root.mediaOpen = next;
+    }
+
+    function toggleEqPopup() {
+        const next = !root.eqOpen;
+        root.closeAllPopups();
+        root.eqOpen = next;
+    }
+
+    function toggleCalendar() {
+        const next = !root.calendarOpen;
+        root.closeAllPopups();
+        root.calendarOpen = next;
     }
 
     function toggleQuickSettings() {
@@ -84,12 +108,6 @@ ShellRoot {
     Variants {
         model: Quickshell.screens
 
-        ClockWidget {}
-    }
-
-    Variants {
-        model: Quickshell.screens
-
         WaveVisualizer {}
     }
 
@@ -110,6 +128,18 @@ ShellRoot {
     }
 
     QuickSettings {
+        shellRoot: root
+    }
+
+    CalendarPopup {
+        shellRoot: root
+    }
+
+    EqualizerPopup {
+        shellRoot: root
+    }
+
+    MediaPopup {
         shellRoot: root
     }
 
@@ -169,11 +199,13 @@ ShellRoot {
     }
 
     IpcHandler {
-        target: "clock"
-        function toggle() {
-            Config.clockEnabled = !Config.clockEnabled;
-            Config.save();
-        }
+        target: "eq"
+        function toggle() { root.toggleEqPopup(); }
+    }
+
+    IpcHandler {
+        target: "calendar"
+        function toggle() { root.toggleCalendar(); }
     }
 
     IpcHandler {
@@ -184,8 +216,13 @@ ShellRoot {
 
     IpcHandler {
         target: "screenshot"
+        function preview(path: string) { screenshotOverlay.trigger(path); }
         function flash(path: string) { screenshotOverlay.trigger(path); }
         function flashOnly() { screenshotOverlay.trigger(""); }
+        function recordStart() { screenshotOverlay.setRecording(true); }
+        function recordStop() { screenshotOverlay.setRecording(false); }
+        function recordToggle() { screenshotOverlay.setRecording(!screenshotOverlay.recording); }
+        function recordPreview(vPath: string, tPath: string) { screenshotOverlay.openVideoPreview(vPath, tPath); }
     }
 
     IpcHandler {

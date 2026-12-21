@@ -43,26 +43,24 @@ Singleton {
         Config.save();
 
         if (root.isVideo(path)) {
-            mpvStopProc.command = ["pkill", "-x", "mpvpaper"];
-            mpvStopProc.running = true;
-        } else {
-            mpvStopOnlyProc.command = ["pkill", "-x", "mpvpaper"];
-            mpvStopOnlyProc.running = true;
-            root.activeFramePath = path;
-            if (Config.autoColorSync)
-                root.extractColors(path);
-            else
-                root.isApplying = false;
-        }
+         mpvStopProc.command = ["pkill", "-9", "-x", "mpvpaper"];
+         mpvStopProc.running = true;
+     } else {
+         mpvStopProc.command = ["pkill", "-9", "-x", "mpvpaper"];
+         mpvStopProc.running = true;
+         root.activeFramePath = path;
+         if (Config.autoColorSync)
+             root.extractColors(path);
+         else
+             root.isApplying = false;
+     }
     }
 
     function startMpvpaper(path) {
         mpvStartProc.command = [
-            "mpvpaper",
-            "-f",
-            "-o", "no-audio loop hwdec=auto",
-            "ALL",
-            path
+            "sh", "-c",
+            "pkill -9 -x mpvpaper 2>/dev/null || true; sleep 0.08; exec mpvpaper -f -o \"no-audio loop hwdec=auto keepaspect=yes panscan=1.0\" ALL \"$1\"",
+            "--", path
         ];
         mpvStartProc.running = true;
     }
@@ -110,14 +108,15 @@ Singleton {
             return;
         root.currentPath = path;
         if (root.isVideo(path)) {
-            root.startMpvpaper(path);
-            if (Config.autoColorSync)
-                root.extractVideoFrame(path);
-        } else {
-            root.activeFramePath = path;
-            if (Config.autoColorSync)
-                root.extractColors(path);
-        }
+         root.startMpvpaper(path);
+         if (Config.autoColorSync)
+             root.extractVideoFrame(path);
+     } else {
+         root.startMpvpaper(path);
+         root.activeFramePath = path;
+         if (Config.autoColorSync)
+             root.extractColors(path);
+     }
     }
 
     Connections {
@@ -128,15 +127,15 @@ Singleton {
     }
 
     Process {
-        id: mpvStopProc
-        onExited: (code, status) => {
-            root.startMpvpaper(root.currentPath);
-            if (Config.autoColorSync)
-                root.extractVideoFrame(root.currentPath);
-            else
-                root.isApplying = false;
-        }
-    }
+     id: mpvStopProc
+     onExited: (code, status) => {
+         root.startMpvpaper(root.currentPath);
+         if (root.isVideo(root.currentPath) && Config.autoColorSync)
+             root.extractVideoFrame(root.currentPath);
+         else if (!Config.autoColorSync)
+             root.isApplying = false;
+     }
+ }
 
     Process {
         id: mpvStopOnlyProc

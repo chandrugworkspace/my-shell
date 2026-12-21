@@ -1,3 +1,5 @@
 Bar 1.0 Bar.qml
 Workspaces 1.0 Workspaces.qml
 SysTray 1.0 SysTray.qml
+AudioEq 1.0 AudioEq.qml
+MediaOrb 1.0 MediaOrb.qml

@@ -5,3 +5,6 @@ NetworkPopup 1.0 NetworkPopup.qml
 AudioPopup 1.0 AudioPopup.qml
 ScreenshotOverlay 1.0 ScreenshotOverlay.qml
 QuickSettings 1.0 QuickSettings.qml
+CalendarPopup 1.0 CalendarPopup.qml
+EqualizerPopup 1.0 EqualizerPopup.qml
+MediaPopup 1.0 MediaPopup.qml

@@ -870,8 +870,8 @@ PanelWindow {
                             { icon: "󰌾", label: "Lock",     cmd: "ryoku-shell lock",       danger: false },
                             { icon: "󰤄", label: "Suspend",  cmd: "systemctl suspend",      danger: false },
                             { icon: "󰍃", label: "Log out",  cmd: "hyprctl dispatch exit",  danger: false },
-                            { icon: "󰜉", label: "Reboot",   cmd: "systemctl reboot",       danger: false },
-                            { icon: "󰐥", label: "Power",    cmd: "systemctl poweroff",     danger: true }
+                            { icon: "󰜉", label: "Reboot",   cmd: "pkill -9 -x mpvpaper 2>/dev/null; pkill -x cava 2>/dev/null; systemctl reboot",       danger: false },
+                            { icon: "󰐥", label: "Power",    cmd: "pkill -9 -x mpvpaper 2>/dev/null; pkill -x cava 2>/dev/null; systemctl poweroff",     danger: true }
                         ]
                         Rectangle {
                             required property var modelData

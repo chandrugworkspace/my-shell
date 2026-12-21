@@ -4,10 +4,64 @@
   "schemeType": "scheme-tonal-spot",
   "autoColorSync": true,
   "barHeight": 42,
+  "barStyle": "island",
+  "launcherStyle": "hero",
+  "launcherFollowWallpaper": false,
+  "launcherBannerPath": "/home/chandru/Pictures/Wallpapers/iron-man-golden-titan-ne.webp",
+  "lockscreenWallpaperPath": "",
+  "lockscreenFollowDesktop": true,
   "osdTimeout": 1800,
-  "notificationTimeout": 5000,
+  "notificationTimeout": 4000,
   "notificationSoundEnabled": true,
   "notificationSoundPath": "/usr/share/sounds/freedesktop/stereo/message-new-instant.oga",
+  "eqPreset": "Flat",
+  "eqBands": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "recentChanges": [
+    {
+      "label": "Launcher banner",
+      "key": "launcherBannerPath",
+      "oldVal": "/home/chandru/Pictures/Wallpapers/973560.webp",
+      "newVal": "/home/chandru/Pictures/Wallpapers/iron-man-golden-titan-ne.webp"
+    },
+    {
+      "label": "Launcher banner",
+      "key": "launcherBannerPath",
+      "oldVal": "",
+      "newVal": "/home/chandru/Pictures/Wallpapers/973560.webp"
+    },
+    {
+      "label": "Launcher follow wallpaper",
+      "key": "launcherFollowWallpaper",
+      "oldVal": true,
+      "newVal": false
+    },
+    {
+      "label": "Clock 24h",
+      "key": "clock24h",
+      "oldVal": false,
+      "newVal": true
+    },
+    {
+      "label": "Clock 24h",
+      "key": "clock24h",
+      "oldVal": true,
+      "newVal": false
+    },
+    {
+      "label": "Clock 24h",
+      "key": "clock24h",
+      "oldVal": false,
+      "newVal": true
+    }
+  ],
   "widgets": {
     "clock": {
       "enabled": false,
@@ -16,13 +70,13 @@
       "format24h": false
     },
     "visualizer": {
-      "enabled": true,
+      "enabled": false,
       "x": 86,
       "y": 660,
       "width": 1280,
       "height": 190,
       "bars": 64,
-      "fps": 60,
+      "fps": 30,
       "idleWave": true,
       "gradient": true
     }

@@ -34,7 +34,8 @@ PanelWindow {
 
     readonly property string style: Config.launcherStyle || "hero"
     readonly property string bannerSource: {
-        const p = Wallpaper.activeFramePath || Config.wallpaperPath || "";
+        const custom = (!Config.launcherFollowWallpaper && Config.launcherBannerPath) ? Config.launcherBannerPath.trim() : "";
+        const p = custom || Wallpaper.activeFramePath || Config.wallpaperPath || "";
         return (p && !Wallpaper.isVideo(p)) ? ("file://" + p) : "";
     }
 
@@ -90,12 +91,26 @@ PanelWindow {
             win.shellRoot.launcherOpen = false;
     }
 
+    function launchApp(app) {
+        if (!app)
+            return;
+        if (app.runInTerminal) {
+            const raw = (app.execString || "").replace(/%[fFuUdDnNickvm]/g, "").trim();
+            if (raw) {
+                Quickshell.execDetached(["kitty", "-e", "sh", "-c", raw]);
+                win.close();
+                return;
+            }
+        }
+        app.execute();
+        win.close();
+    }
+
     function launchSelected() {
         if (win.results.length === 0)
             return;
         const idx = Math.max(0, Math.min(win.results.length - 1, win.selectedIndex));
-        win.results[idx].execute();
-        win.close();
+        win.launchApp(win.results[idx]);
     }
 
     onVisibleChanged: {
@@ -321,7 +336,7 @@ PanelWindow {
                             IconImage { width: 22; height: 22; source: Quickshell.iconPath(hr.modelData.icon || "application-x-executable", true) }
                             Text { Layout.fillWidth: true; text: hr.modelData.name || ""; font.family: Theme.fontFamily; font.pixelSize: 11; font.weight: hr.sel ? Font.Bold : Font.Medium; color: hr.sel ? Theme.fgPrimaryContainer : Theme.fg; elide: Text.ElideRight }
                         }
-                        MouseArea { id: hm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onEntered: win.selectedIndex = hr.index; onClicked: { hr.modelData.execute(); win.close(); } }
+                        MouseArea { id: hm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onEntered: win.selectedIndex = hr.index; onClicked: { win.launchApp(hr.modelData); } }
                     }
                 }
             }
@@ -399,7 +414,7 @@ PanelWindow {
                             IconImage { width: 22; height: 22; source: Quickshell.iconPath(mr.modelData.icon || "application-x-executable", true) }
                             Text { Layout.fillWidth: true; text: mr.modelData.name || ""; font.family: Theme.fontFamily; font.pixelSize: 11; color: mr.sel ? Theme.fgPrimaryContainer : Theme.fg; elide: Text.ElideRight }
                         }
-                        MouseArea { id: mm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onEntered: win.selectedIndex = mr.index; onClicked: { mr.modelData.execute(); win.close(); } }
+                        MouseArea { id: mm; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onEntered: win.selectedIndex = mr.index; onClicked: { win.launchApp(mr.modelData); } }
                     }
                 }
             }
@@ -448,7 +463,7 @@ PanelWindow {
                         IconImage { width: 20; height: 20; source: Quickshell.iconPath(okr.modelData.icon || "application-x-executable", true) }
                         Text { Layout.fillWidth: true; text: okr.modelData.name || ""; font.family: Theme.fontFamily; font.pixelSize: 11; color: okr.sel ? Theme.fgPrimaryContainer : Theme.fg; elide: Text.ElideRight }
                     }
-                    MouseArea { id: om; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onEntered: win.selectedIndex = okr.index; onClicked: { okr.modelData.execute(); win.close(); } }
+                    MouseArea { id: om; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onEntered: win.selectedIndex = okr.index; onClicked: { win.launchApp(okr.modelData); } }
                 }
             }
         }
@@ -507,7 +522,7 @@ PanelWindow {
                         IconImage { anchors.horizontalCenter: parent.horizontalCenter; width: 32; height: 32; source: Quickshell.iconPath(kg.modelData.icon || "application-x-executable", true) }
                         Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; elide: Text.ElideRight; text: kg.modelData.name || ""; font.family: Theme.fontFamily; font.pixelSize: 9; color: kg.sel ? Theme.fgPrimaryContainer : Theme.fg }
                     }
-                    MouseArea { id: km; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onEntered: win.selectedIndex = kg.index; onClicked: { kg.modelData.execute(); win.close(); } }
+                    MouseArea { id: km; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onEntered: win.selectedIndex = kg.index; onClicked: { win.launchApp(kg.modelData); } }
                 }
             }
         }

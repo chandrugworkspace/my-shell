@@ -17,14 +17,16 @@ Singleton {
     property int barHeight: 42
     property string barStyle: "island"
     property string launcherStyle: "hero"
+    property bool launcherFollowWallpaper: true
+    property string launcherBannerPath: ""
     property string lockscreenWallpaperPath: ""
     property bool lockscreenFollowDesktop: true
     property int osdTimeout: 1800
-    property int notificationTimeout: 5000
+    property int notificationTimeout: 4000
     property bool notificationSoundEnabled: true
     property string notificationSoundPath: "/usr/share/sounds/freedesktop/stereo/message-new-instant.oga"
 
-    property bool clockEnabled: true
+    property bool clockEnabled: false
     property real clockX: 48
     property real clockY: 88
     property bool clock24h: false
@@ -35,9 +37,11 @@ Singleton {
     property real visualizerWidth: 1280
     property real visualizerHeight: 190
     property int visualizerBars: 64
-    property int visualizerFps: 60
+    property int visualizerFps: 30
     property bool visualizerIdleWave: true
     property bool visualizerGradient: true
+    property string eqPreset: "Flat"
+    property var eqBands: [0, 0, 0, 0, 0, 0, 0]
 
     property string cachedPaletteJson: ""
     property var recentChanges: []
@@ -53,12 +57,16 @@ Singleton {
             barHeight: root.barHeight,
             barStyle: root.barStyle,
             launcherStyle: root.launcherStyle,
+            launcherFollowWallpaper: root.launcherFollowWallpaper,
+            launcherBannerPath: root.launcherBannerPath,
             lockscreenWallpaperPath: root.lockscreenWallpaperPath,
             lockscreenFollowDesktop: root.lockscreenFollowDesktop,
             osdTimeout: root.osdTimeout,
             notificationTimeout: root.notificationTimeout,
             notificationSoundEnabled: root.notificationSoundEnabled,
             notificationSoundPath: root.notificationSoundPath,
+            eqPreset: root.eqPreset,
+            eqBands: root.eqBands,
             recentChanges: root.recentChanges,
             widgets: {
                 clock: {
@@ -99,6 +107,10 @@ Singleton {
             root.barStyle = data.barStyle;
         if (typeof data.launcherStyle === "string")
             root.launcherStyle = data.launcherStyle;
+        if (typeof data.launcherFollowWallpaper === "boolean")
+            root.launcherFollowWallpaper = data.launcherFollowWallpaper;
+        if (typeof data.launcherBannerPath === "string")
+            root.launcherBannerPath = data.launcherBannerPath;
         if (typeof data.lockscreenWallpaperPath === "string")
             root.lockscreenWallpaperPath = data.lockscreenWallpaperPath;
         if (typeof data.lockscreenFollowDesktop === "boolean")
@@ -111,6 +123,10 @@ Singleton {
             root.notificationSoundEnabled = data.notificationSoundEnabled;
         if (typeof data.notificationSoundPath === "string")
             root.notificationSoundPath = data.notificationSoundPath;
+        if (typeof data.eqPreset === "string")
+            root.eqPreset = data.eqPreset;
+        if (Array.isArray(data.eqBands) && data.eqBands.length === 7)
+            root.eqBands = data.eqBands.map(v => Math.max(-12, Math.min(12, Number(v) || 0)));
         if (Array.isArray(data.recentChanges))
             root.recentChanges = data.recentChanges.slice(0, 8);
 
@@ -183,6 +199,8 @@ Singleton {
         else if (k === "wallpaperPath") root.wallpaperPath = String(v);
         else if (k === "barStyle") root.barStyle = String(v);
         else if (k === "launcherStyle") root.launcherStyle = String(v);
+        else if (k === "launcherFollowWallpaper") root.launcherFollowWallpaper = !!v;
+        else if (k === "launcherBannerPath") root.launcherBannerPath = String(v);
         else if (k === "lockscreenFollowDesktop") root.lockscreenFollowDesktop = !!v;
         else if (k === "lockscreenWallpaperPath") root.lockscreenWallpaperPath = String(v);
         const copy = root.recentChanges.slice();

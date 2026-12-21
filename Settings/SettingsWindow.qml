@@ -1232,6 +1232,79 @@ PanelWindow {
                             }
                             SettingRow {
                                 visible: win.activePage === "launcher"
+                                title: "Use desktop wallpaper as launcher banner"
+                                desc: "Turn off to pick a custom photo for Hero & Main styles"
+                                TogglePill {
+                                    checked: Config.launcherFollowWallpaper
+                                    onToggled: {
+                                        Config.recordChange("Launcher follow wallpaper", "launcherFollowWallpaper", Config.launcherFollowWallpaper, !Config.launcherFollowWallpaper);
+                                        Config.launcherFollowWallpaper = !Config.launcherFollowWallpaper;
+                                        Config.save();
+                                    }
+                                }
+                            }
+                            RowLayout {
+                                visible: win.activePage === "launcher" && !Config.launcherFollowWallpaper
+                                Layout.fillWidth: true; spacing: 8
+                                Rectangle {
+                                    Layout.fillWidth: true; Layout.preferredHeight: 32; radius: 4
+                                    color: Theme.surfaceContainerHigh; border.width: 1
+                                    border.color: launcherBannerInput.activeFocus ? Theme.primary : Theme.border
+                                    TextInput {
+                                        id: launcherBannerInput
+                                        anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10
+                                        verticalAlignment: TextInput.AlignVCenter
+                                        font.family: Theme.fontFamily; font.pixelSize: 10; color: Theme.fg; clip: true
+                                        text: Config.launcherBannerPath
+                                        onAccepted: { Config.launcherBannerPath = text.trim(); Config.save(); }
+                                        Text {
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            visible: !launcherBannerInput.text
+                                            text: "/home/chandru/Pictures/banner.png"
+                                            font.family: Theme.fontFamily; font.pixelSize: 10; color: Theme.fgMuted
+                                        }
+                                    }
+                                }
+                                Rectangle {
+                                    implicitWidth: 68; implicitHeight: 32; radius: 4; color: Theme.primary
+                                    Text { anchors.centerIn: parent; text: "Save"; font.family: Theme.fontFamily; font.pixelSize: 10; font.weight: Font.Bold; color: Theme.fgPrimary }
+                                    MouseArea {
+                                        anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+                                        onClicked: { Config.launcherBannerPath = launcherBannerInput.text.trim(); Config.save(); }
+                                    }
+                                }
+                            }
+                            GridLayout {
+                                visible: win.activePage === "launcher" && !Config.launcherFollowWallpaper
+                                Layout.fillWidth: true; columns: 3; columnSpacing: 8; rowSpacing: 8
+                                Repeater {
+                                    model: win.wallpaperFiles
+                                    Rectangle {
+                                        id: lbc; required property var modelData
+                                        readonly property bool act: Config.launcherBannerPath === modelData.path
+                                        visible: !modelData.isVideo
+                                        Layout.fillWidth: true; Layout.preferredHeight: 68; radius: 6; clip: true
+                                        color: Theme.surfaceContainer
+                                        border.width: act ? 2 : 1
+                                        border.color: act ? Theme.primary : Theme.border
+                                        Image {
+                                            anchors.fill: parent; fillMode: Image.PreserveAspectCrop; asynchronous: true
+                                            source: lbc.modelData.isVideo ? "" : ("file://" + lbc.modelData.path)
+                                        }
+                                        MouseArea {
+                                            anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                Config.recordChange("Launcher banner", "launcherBannerPath", Config.launcherBannerPath, lbc.modelData.path);
+                                                launcherBannerInput.text = lbc.modelData.path;
+                                                Config.launcherBannerPath = lbc.modelData.path;
+                                                Config.save();
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                                                        SettingRow {
+                                visible: win.activePage === "launcher"
                                 title: "Preview Active Launcher"
                                 desc: "Current style: " + Config.launcherStyle + " (SUPER + Space)"
                                 Rectangle {
