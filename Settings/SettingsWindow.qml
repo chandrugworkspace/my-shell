@@ -41,6 +41,7 @@ PanelWindow {
             { id: "style", label: "Style & Theme" },
             { id: "wallpaper", label: "Wallpaper & Colours" },
             { id: "bar", label: "Bar" },
+            { id: "launcher", label: "App Launcher" },
             { id: "fonts", label: "Fonts & Icons" },
             { id: "animations", label: "Animations" },
             { id: "lockscreen", label: "Lock Screen" }
@@ -1075,7 +1076,7 @@ PanelWindow {
                         }
 
                         HubCard {
-                            visible: win.activePage === "style" || win.activePage === "fonts" || win.activePage === "bar" || win.activePage === "animations" || win.activePage === "lockscreen"
+                            visible: win.activePage === "style" || win.activePage === "fonts" || win.activePage === "bar" || win.activePage === "launcher" || win.activePage === "animations" || win.activePage === "lockscreen"
                             Text {
                                 text: win.activePageMeta().label
                                 font.family: Theme.fontFamily
@@ -1148,11 +1149,96 @@ PanelWindow {
                                     }
                                 }
                             }
-                            SettingRow {
+                            GridLayout {
                                 visible: win.activePage === "bar"
-                                title: "Floating Island Top Bar"
-                                desc: "Three rounded pill islands reserving 42px at top of eDP-1"
-                                Text { text: "42 px"; font.family: Theme.fontFamily; font.pixelSize: 10; font.weight: Font.Bold; color: Theme.primary }
+                                Layout.fillWidth: true
+                                columns: 3
+                                columnSpacing: 8
+                                rowSpacing: 8
+                                Repeater {
+                                    model: [
+                                        { id: "island",  label: "Island",  desc: "3 floating pills" },
+                                        { id: "orpheus", label: "Orpheus", desc: "32px minimal strip" },
+                                        { id: "dock",    label: "Dock",    desc: "Centered capsule" },
+                                        { id: "notch",   label: "Notch",   desc: "Flush top notch" },
+                                        { id: "sidebar", label: "Sidebar", desc: "44px left rail" }
+                                    ]
+                                    Rectangle {
+                                        required property var modelData
+                                        readonly property bool sel: Config.barStyle === modelData.id
+                                        Layout.fillWidth: true
+                                        Layout.preferredHeight: 62
+                                        radius: 6
+                                        color: sel ? Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.16) : Theme.surfaceContainer
+                                        border.width: sel ? 2 : 1
+                                        border.color: sel ? Theme.primary : Theme.border
+                                        Column {
+                                            anchors.centerIn: parent
+                                            spacing: 2
+                                            Text { anchors.horizontalCenter: parent.horizontalCenter; text: parent.parent.modelData.label; font.family: Theme.fontFamily; font.pixelSize: 11; font.weight: Font.Bold; color: parent.parent.sel ? Theme.primary : Theme.fg }
+                                            Text { anchors.horizontalCenter: parent.horizontalCenter; text: parent.parent.modelData.desc; font.family: Theme.fontFamily; font.pixelSize: 9; color: Theme.fgMuted }
+                                        }
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                Config.recordChange("Bar style", "barStyle", Config.barStyle, parent.modelData.id);
+                                                Config.barStyle = parent.modelData.id;
+                                                Config.save();
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            GridLayout {
+                                visible: win.activePage === "launcher"
+                                Layout.fillWidth: true
+                                columns: 2
+                                columnSpacing: 10
+                                rowSpacing: 10
+                                Repeater {
+                                    model: [
+                                        { id: "hero",    label: "Hero",    desc: "Wide wallpaper banner + clock + pills" },
+                                        { id: "main",    label: "Main",    desc: "Compact banner + vertical list" },
+                                        { id: "okshell", label: "OkShell", desc: "Minimal dark list, no banner" },
+                                        { id: "kairos",  label: "Kairos",  desc: "Clock + search + icon grid" }
+                                    ]
+                                    Rectangle {
+                                        required property var modelData
+                                        readonly property bool sel: Config.launcherStyle === modelData.id
+                                        Layout.fillWidth: true
+                                        Layout.preferredHeight: 84
+                                        radius: 6
+                                        color: sel ? Qt.rgba(Theme.primary.r, Theme.primary.g, Theme.primary.b, 0.16) : Theme.surfaceContainer
+                                        border.width: sel ? 2 : 1
+                                        border.color: sel ? Theme.primary : Theme.border
+                                        Column {
+                                            anchors.centerIn: parent
+                                            spacing: 4
+                                            Text { anchors.horizontalCenter: parent.horizontalCenter; text: parent.parent.modelData.label; font.family: Theme.fontFamily; font.pixelSize: 13; font.weight: Font.Bold; color: parent.parent.sel ? Theme.primary : Theme.fg }
+                                            Text { anchors.horizontalCenter: parent.horizontalCenter; text: parent.parent.modelData.desc; font.family: Theme.fontFamily; font.pixelSize: 9; color: Theme.fgMuted }
+                                        }
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                Config.recordChange("Launcher style", "launcherStyle", Config.launcherStyle, parent.modelData.id);
+                                                Config.launcherStyle = parent.modelData.id;
+                                                Config.save();
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            SettingRow {
+                                visible: win.activePage === "launcher"
+                                title: "Preview Active Launcher"
+                                desc: "Current style: " + Config.launcherStyle + " (SUPER + Space)"
+                                Rectangle {
+                                    implicitWidth: 80; implicitHeight: 26; radius: 4; color: Theme.primary
+                                    Text { anchors.centerIn: parent; text: "Open"; font.family: Theme.fontFamily; font.pixelSize: 9; font.weight: Font.Bold; color: Theme.fgPrimary }
+                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { if (win.shellRoot) win.shellRoot.toggleLauncher(); } }
+                                }
                             }
                             SettingRow {
                                 visible: win.activePage === "fonts"
@@ -1173,11 +1259,54 @@ PanelWindow {
                             }
                             SettingRow {
                                 visible: win.activePage === "lockscreen"
-                                title: "Lock Screen (Untouched)"
-                                desc: "SUPER + L stays bound to ryoku-shell lock · SDDM theme: ryoku-winter"
+                                title: "Use current desktop wallpaper"
+                                desc: "SUPER + L stays on ryoku-shell lock · SDDM: ryoku-winter (untouched)"
+                                TogglePill {
+                                    checked: Config.lockscreenFollowDesktop
+                                    onToggled: {
+                                        Config.recordChange("Lockscreen follow desktop", "lockscreenFollowDesktop", Config.lockscreenFollowDesktop, !Config.lockscreenFollowDesktop);
+                                        Config.lockscreenFollowDesktop = !Config.lockscreenFollowDesktop;
+                                        Config.save();
+                                    }
+                                }
+                            }
+                            RowLayout {
+                                visible: win.activePage === "lockscreen" && !Config.lockscreenFollowDesktop
+                                Layout.fillWidth: true; spacing: 8
                                 Rectangle {
-                                    implicitWidth: 88; implicitHeight: 26; radius: 4
-                                    color: Theme.primary
+                                    Layout.fillWidth: true; Layout.preferredHeight: 32; radius: 4
+                                    color: Theme.surfaceContainerHigh; border.width: 1; border.color: Theme.border
+                                    TextInput {
+                                        id: lockWallInput
+                                        anchors.fill: parent; anchors.leftMargin: 10; anchors.rightMargin: 10
+                                        verticalAlignment: TextInput.AlignVCenter
+                                        font.family: Theme.fontFamily; font.pixelSize: 10; color: Theme.fg; clip: true
+                                        text: Config.lockscreenWallpaperPath
+                                        onAccepted: { Config.lockscreenWallpaperPath = text.trim(); Config.save(); }
+                                    }
+                                }
+                                Rectangle {
+                                    implicitWidth: 68; implicitHeight: 32; radius: 4; color: Theme.primary
+                                    Text { anchors.centerIn: parent; text: "Save"; font.family: Theme.fontFamily; font.pixelSize: 10; font.weight: Font.Bold; color: Theme.fgPrimary }
+                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { Config.lockscreenWallpaperPath = lockWallInput.text.trim(); Config.save(); } }
+                                }
+                            }
+                            SettingRow {
+                                visible: win.activePage === "lockscreen"
+                                title: "Lock Screen Wrapper (Video Frame Support)"
+                                desc: "Uses scripts/lock-with-video.sh (ffmpeg frame extract for video walls)"
+                                Rectangle {
+                                    implicitWidth: 96; implicitHeight: 26; radius: 4; color: Theme.surfaceContainerHigh; border.width: 1; border.color: Theme.primary
+                                    Text { anchors.centerIn: parent; text: "Test Wrapper"; font.family: Theme.fontFamily; font.pixelSize: 9; color: Theme.primary }
+                                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.close(); win.runCmd("$HOME/.config/quickshell/my-shell/scripts/lock-with-video.sh"); } }
+                                }
+                            }
+                            SettingRow {
+                                visible: win.activePage === "lockscreen"
+                                title: "Default Ryoku Lock"
+                                desc: "Keeps your existing SUPER + L lockscreen untouched"
+                                Rectangle {
+                                    implicitWidth: 88; implicitHeight: 26; radius: 4; color: Theme.primary
                                     Text { anchors.centerIn: parent; text: "Test Lock"; font.family: Theme.fontFamily; font.pixelSize: 9; font.weight: Font.Bold; color: Theme.fgPrimary }
                                     MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: { win.close(); win.runCmd("ryoku-shell lock"); } }
                                 }

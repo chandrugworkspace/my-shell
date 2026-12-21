@@ -15,6 +15,10 @@ Singleton {
     property string schemeType: "scheme-tonal-spot"
     property bool autoColorSync: true
     property int barHeight: 42
+    property string barStyle: "island"
+    property string launcherStyle: "hero"
+    property string lockscreenWallpaperPath: ""
+    property bool lockscreenFollowDesktop: true
     property int osdTimeout: 1800
     property int notificationTimeout: 5000
     property bool notificationSoundEnabled: true
@@ -47,6 +51,10 @@ Singleton {
             schemeType: root.schemeType,
             autoColorSync: root.autoColorSync,
             barHeight: root.barHeight,
+            barStyle: root.barStyle,
+            launcherStyle: root.launcherStyle,
+            lockscreenWallpaperPath: root.lockscreenWallpaperPath,
+            lockscreenFollowDesktop: root.lockscreenFollowDesktop,
             osdTimeout: root.osdTimeout,
             notificationTimeout: root.notificationTimeout,
             notificationSoundEnabled: root.notificationSoundEnabled,
@@ -87,6 +95,14 @@ Singleton {
             root.autoColorSync = data.autoColorSync;
         if (typeof data.barHeight === "number")
             root.barHeight = data.barHeight;
+        if (typeof data.barStyle === "string")
+            root.barStyle = data.barStyle;
+        if (typeof data.launcherStyle === "string")
+            root.launcherStyle = data.launcherStyle;
+        if (typeof data.lockscreenWallpaperPath === "string")
+            root.lockscreenWallpaperPath = data.lockscreenWallpaperPath;
+        if (typeof data.lockscreenFollowDesktop === "boolean")
+            root.lockscreenFollowDesktop = data.lockscreenFollowDesktop;
         if (typeof data.osdTimeout === "number")
             root.osdTimeout = data.osdTimeout;
         if (typeof data.notificationTimeout === "number")
@@ -165,6 +181,10 @@ Singleton {
         else if (k === "visualizerBars") root.visualizerBars = Number(v);
         else if (k === "notificationSoundEnabled") root.notificationSoundEnabled = !!v;
         else if (k === "wallpaperPath") root.wallpaperPath = String(v);
+        else if (k === "barStyle") root.barStyle = String(v);
+        else if (k === "launcherStyle") root.launcherStyle = String(v);
+        else if (k === "lockscreenFollowDesktop") root.lockscreenFollowDesktop = !!v;
+        else if (k === "lockscreenWallpaperPath") root.lockscreenWallpaperPath = String(v);
         const copy = root.recentChanges.slice();
         copy.splice(idx, 1);
         root.recentChanges = copy;
