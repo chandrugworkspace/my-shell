@@ -36,6 +36,7 @@ Singleton {
     property bool visualizerGradient: true
 
     property string cachedPaletteJson: ""
+    property var recentChanges: []
 
     signal configLoaded()
 
@@ -50,6 +51,7 @@ Singleton {
             notificationTimeout: root.notificationTimeout,
             notificationSoundEnabled: root.notificationSoundEnabled,
             notificationSoundPath: root.notificationSoundPath,
+            recentChanges: root.recentChanges,
             widgets: {
                 clock: {
                     enabled: root.clockEnabled,
@@ -93,6 +95,8 @@ Singleton {
             root.notificationSoundEnabled = data.notificationSoundEnabled;
         if (typeof data.notificationSoundPath === "string")
             root.notificationSoundPath = data.notificationSoundPath;
+        if (Array.isArray(data.recentChanges))
+            root.recentChanges = data.recentChanges.slice(0, 8);
 
         const widgets = data.widgets;
         if (widgets && typeof widgets === "object") {
@@ -127,6 +131,44 @@ Singleton {
                     root.visualizerGradient = widgets.visualizer.gradient;
             }
         }
+    }
+
+    function recordChange(label, key, oldVal, newVal) {
+        if (oldVal === newVal)
+            return;
+        const copy = root.recentChanges.slice();
+        copy.unshift({
+            label: label,
+            key: key,
+            oldVal: oldVal,
+            newVal: newVal
+        });
+        if (copy.length > 6)
+            copy.length = 6;
+        root.recentChanges = copy;
+        root.save();
+    }
+
+    function undoChange(idx) {
+        if (idx < 0 || idx >= root.recentChanges.length)
+            return;
+        const item = root.recentChanges[idx];
+        const k = item.key;
+        const v = item.oldVal;
+        if (k === "schemeType") root.schemeType = String(v);
+        else if (k === "autoColorSync") root.autoColorSync = !!v;
+        else if (k === "clockEnabled") root.clockEnabled = !!v;
+        else if (k === "clock24h") root.clock24h = !!v;
+        else if (k === "visualizerEnabled") root.visualizerEnabled = !!v;
+        else if (k === "visualizerIdleWave") root.visualizerIdleWave = !!v;
+        else if (k === "visualizerGradient") root.visualizerGradient = !!v;
+        else if (k === "visualizerBars") root.visualizerBars = Number(v);
+        else if (k === "notificationSoundEnabled") root.notificationSoundEnabled = !!v;
+        else if (k === "wallpaperPath") root.wallpaperPath = String(v);
+        const copy = root.recentChanges.slice();
+        copy.splice(idx, 1);
+        root.recentChanges = copy;
+        root.save();
     }
 
     function save() {
