@@ -10,13 +10,13 @@
   "notificationSoundPath": "/usr/share/sounds/freedesktop/stereo/message-new-instant.oga",
   "widgets": {
     "clock": {
-      "enabled": true,
+      "enabled": false,
       "x": 48,
       "y": 88,
       "format24h": false
     },
     "visualizer": {
-      "enabled": false,
+      "enabled": true,
       "x": 86,
       "y": 660,
       "width": 1280,

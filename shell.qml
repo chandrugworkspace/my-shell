@@ -104,6 +104,10 @@ ShellRoot {
         id: osdOverlay
     }
 
+    ScreenshotOverlay {
+        id: screenshotOverlay
+    }
+
     Notifications {
         id: notificationsOverlay
     }
@@ -162,6 +166,12 @@ ShellRoot {
         target: "osd"
         function brightness(percent: int) { osdOverlay.showBrightness(percent); }
         function volume(percent: int) { osdOverlay.showVolume(percent, Audio.muted); }
+    }
+
+    IpcHandler {
+        target: "screenshot"
+        function flash(path: string) { screenshotOverlay.trigger(path); }
+        function flashOnly() { screenshotOverlay.trigger(""); }
     }
 
     IpcHandler {
