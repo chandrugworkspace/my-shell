@@ -16,6 +16,8 @@ ShellRoot {
     property bool settingsOpen: false
     property bool networkOpen: false
     property bool audioOpen: false
+    property bool quickSettingsOpen: false
+    property bool dndEnabled: false
 
     function closeAllPopups() {
         root.launcherOpen = false;
@@ -23,6 +25,7 @@ ShellRoot {
         root.settingsOpen = false;
         root.networkOpen = false;
         root.audioOpen = false;
+        root.quickSettingsOpen = false;
     }
 
     function toggleSettings() {
@@ -47,6 +50,12 @@ ShellRoot {
         const next = !root.networkOpen;
         root.closeAllPopups();
         root.networkOpen = next;
+    }
+
+    function toggleQuickSettings() {
+        const next = !root.quickSettingsOpen;
+        root.closeAllPopups();
+        root.quickSettingsOpen = next;
     }
 
     function toggleAudioPopup() {
@@ -100,6 +109,10 @@ ShellRoot {
         shellRoot: root
     }
 
+    QuickSettings {
+        shellRoot: root
+    }
+
     Osd {
         id: osdOverlay
     }
@@ -110,6 +123,7 @@ ShellRoot {
 
     Notifications {
         id: notificationsOverlay
+        shellRoot: root
     }
 
     Launcher {
@@ -133,7 +147,7 @@ ShellRoot {
 
     IpcHandler {
         target: "quicksettings"
-        function toggle() { root.toggleSettings(); }
+        function toggle() { root.toggleQuickSettings(); }
     }
 
     IpcHandler {

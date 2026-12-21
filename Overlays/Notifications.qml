@@ -10,6 +10,8 @@ import "../Services"
 Item {
     id: root
 
+    property var shellRoot: null
+
     property var activeList: []
     property real lastSoundMs: 0
 
@@ -47,6 +49,8 @@ Item {
         keepOnReload: false
 
         onNotification: n => {
+            if (root.shellRoot && root.shellRoot.dndEnabled)
+                return;
             n.tracked = true;
             const entry = {
                 notif: n,

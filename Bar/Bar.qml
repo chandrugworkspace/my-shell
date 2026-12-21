@@ -82,7 +82,7 @@ PanelWindow {
                         cursorShape: Qt.PointingHandCursor
                         onClicked: {
                             if (bar.shellRoot)
-                                bar.shellRoot.toggleSettings();
+                                bar.shellRoot.toggleQuickSettings();
                         }
                     }
                 }

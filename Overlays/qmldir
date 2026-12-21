@@ -4,3 +4,4 @@ Notifications 1.0 Notifications.qml
 NetworkPopup 1.0 NetworkPopup.qml
 AudioPopup 1.0 AudioPopup.qml
 ScreenshotOverlay 1.0 ScreenshotOverlay.qml
+QuickSettings 1.0 QuickSettings.qml
