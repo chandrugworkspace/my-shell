@@ -1,0 +1,6 @@
+singleton Config 1.0 Config.qml
+singleton Wallpaper 1.0 Wallpaper.qml
+singleton SystemState 1.0 SystemState.qml
+singleton Audio 1.0 Audio.qml
+singleton Network 1.0 Network.qml
+singleton Clipboard 1.0 Clipboard.qml

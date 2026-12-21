@@ -1,0 +1,28 @@
+{
+  "wallpaperPath": "/home/chandru/Pictures/Wallpapers/iron-man-the-most-powerful-hero-nx.webp",
+  "colorMode": "dark",
+  "schemeType": "scheme-tonal-spot",
+  "autoColorSync": true,
+  "barHeight": 36,
+  "osdTimeout": 1800,
+  "notificationTimeout": 5000,
+  "widgets": {
+    "clock": {
+      "enabled": true,
+      "x": 48,
+      "y": 88,
+      "format24h": false
+    },
+    "visualizer": {
+      "enabled": true,
+      "x": 86,
+      "y": 660,
+      "width": 1280,
+      "height": 190,
+      "bars": 64,
+      "fps": 60,
+      "idleWave": true,
+      "gradient": true
+    }
+  }
+}
