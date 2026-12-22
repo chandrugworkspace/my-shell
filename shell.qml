@@ -21,6 +21,7 @@ ShellRoot {
     property bool calendarOpen: false
     property bool eqOpen: false
     property bool mediaOpen: false
+    property bool btOpen: false
 
     function closeAllPopups() {
         root.launcherOpen = false;
@@ -32,6 +33,7 @@ ShellRoot {
         root.calendarOpen = false;
         root.eqOpen = false;
         root.mediaOpen = false;
+        root.btOpen = false;
     }
 
     function toggleSettings() {
@@ -56,6 +58,12 @@ ShellRoot {
         const next = !root.networkOpen;
         root.closeAllPopups();
         root.networkOpen = next;
+    }
+
+    function toggleBtPopup() {
+        const next = !root.btOpen;
+        root.closeAllPopups();
+        root.btOpen = next;
     }
 
     function toggleMediaPopup() {
@@ -101,6 +109,12 @@ ShellRoot {
     Variants {
         model: Quickshell.screens
 
+        WallpaperLayer {}
+    }
+
+    Variants {
+        model: Quickshell.screens
+
         Bar {
             shellRoot: root
         }
@@ -141,6 +155,10 @@ ShellRoot {
     }
 
     MediaPopup {
+        shellRoot: root
+    }
+
+    BluetoothPopup {
         shellRoot: root
     }
 
@@ -197,6 +215,11 @@ ShellRoot {
             Config.visualizerEnabled = !Config.visualizerEnabled;
             Config.save();
         }
+    }
+
+    IpcHandler {
+        target: "bluetooth"
+        function toggle() { root.toggleBtPopup(); }
     }
 
     IpcHandler {

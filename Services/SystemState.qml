@@ -143,11 +143,20 @@ Singleton {
     property int _savedKbdBrightness: 100
     property bool _kbdRuleInitialized: false
 
+    function setKbdBacklight(pct) {
+        const clamped = Math.max(0, Math.min(100, Math.round(pct)));
+        Config.kbdBacklightLevel = clamped;
+        Config.save();
+        kbdProc.command = ["sh", "-c", "brightnessctl --device='asus::kbd_backlight' set " + clamped + "% >/dev/null 2>&1 || true"];
+        kbdProc.running = false;
+        kbdProc.running = true;
+    }
+
     function applyKbdBacklightForPower(isOnBattery) {
-        if (isOnBattery) {
+        if (isOnBattery && Config.kbdAutoOffOnBattery) {
             kbdProc.command = ["sh", "-c", "brightnessctl --device='asus::kbd_backlight' set 0 >/dev/null 2>&1 || true"];
         } else {
-            kbdProc.command = ["sh", "-c", "brightnessctl --device='asus::kbd_backlight' set " + root._savedKbdBrightness + "% >/dev/null 2>&1 || true"];
+            kbdProc.command = ["sh", "-c", "brightnessctl --device='asus::kbd_backlight' set " + Config.kbdBacklightLevel + "% >/dev/null 2>&1 || true"];
         }
         kbdProc.running = false;
         kbdProc.running = true;

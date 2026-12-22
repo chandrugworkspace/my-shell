@@ -1608,6 +1608,65 @@ PanelWindow {
                                 font.family: Theme.fontFamily; font.pixelSize: 16; font.weight: Font.Bold; color: Theme.fg
                             }
                             SettingRow {
+                                visible: win.activePage === "keyboard"
+                                title: "Keyboard Backlight"
+                                desc: "asus::kbd_backlight · Level: " + Config.kbdBacklightLevel + "%"
+                                TogglePill {
+                                    checked: Config.kbdBacklightLevel > 0
+                                    onToggled: SystemState.setKbdBacklight(Config.kbdBacklightLevel > 0 ? 0 : 100)
+                                }
+                            }
+                            SettingRow {
+                                visible: win.activePage === "keyboard"
+                                title: "Backlight Level"
+                                desc: "Quick brightness presets for your Vivobook keyboard"
+                                Repeater {
+                                    model: [
+                                        { label: "Off", val: 0 },
+                                        { label: "Low", val: 33 },
+                                        { label: "Med", val: 66 },
+                                        { label: "High", val: 100 }
+                                    ]
+                                    Rectangle {
+                                        required property var modelData
+                                        readonly property bool sel: Math.abs(Config.kbdBacklightLevel - modelData.val) <= 5
+                                        implicitWidth: kbLvlTxt.implicitWidth + 16
+                                        implicitHeight: 24
+                                        radius: 4
+                                        color: sel ? Theme.primary : Theme.surfaceContainerHigh
+                                        border.width: 1
+                                        border.color: sel ? Theme.primary : Theme.border
+                                        Text {
+                                            id: kbLvlTxt
+                                            anchors.centerIn: parent
+                                            text: parent.modelData.label
+                                            font.family: Theme.fontFamily
+                                            font.pixelSize: 9
+                                            font.weight: parent.sel ? Font.Bold : Font.Normal
+                                            color: parent.sel ? Theme.fgPrimary : Theme.fg
+                                        }
+                                        MouseArea {
+                                            anchors.fill: parent
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: SystemState.setKbdBacklight(parent.modelData.val)
+                                        }
+                                    }
+                                }
+                            }
+                            SettingRow {
+                                visible: win.activePage === "keyboard"
+                                title: "Auto-off on Battery"
+                                desc: "Automatically turn keyboard backlight off when unplugged"
+                                TogglePill {
+                                    checked: Config.kbdAutoOffOnBattery
+                                    onToggled: {
+                                        Config.kbdAutoOffOnBattery = !Config.kbdAutoOffOnBattery;
+                                        Config.save();
+                                        SystemState.applyKbdBacklightForPower(SystemState.onBattery);
+                                    }
+                                }
+                            }
+                                                        SettingRow {
                                 visible: win.activePage === "touchpad"
                                 title: "3-Finger Horizontal Workspace Swipe"
                                 desc: "Active in ~/.config/hypr/user.lua via hl.gesture(...)"
@@ -1651,6 +1710,33 @@ PanelWindow {
                                 }
                             }
                             SettingRow {
+                                visible: win.activePage === "displays"
+                                title: "Extend & Arrange Displays"
+                                desc: "Open nwg-displays to configure multi-monitor layout, resolution & scale"
+                                Rectangle {
+                                    implicitWidth: 112
+                                    implicitHeight: 28
+                                    radius: 4
+                                    color: Theme.primary
+                                    Text {
+                                        anchors.centerIn: parent
+                                        text: "nwg-displays"
+                                        font.family: Theme.fontFamily
+                                        font.pixelSize: 9
+                                        font.weight: Font.Bold
+                                        color: Theme.fgPrimary
+                                    }
+                                    MouseArea {
+                                        anchors.fill: parent
+                                        cursorShape: Qt.PointingHandCursor
+                                        onClicked: {
+                                            win.close();
+                                            Quickshell.execDetached(["nwg-displays"]);
+                                        }
+                                    }
+                                }
+                            }
+                                                        SettingRow {
                                 visible: win.activePage === "wifi" || win.activePage === "ethernet"
                                 title: Network.connected ? (Network.ssid || "Connected") : "Disconnected"
                                 desc: "Use the Wi-Fi popup in the bar to join secured networks"

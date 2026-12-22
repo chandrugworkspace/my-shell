@@ -303,32 +303,6 @@ PanelWindow {
             }
 
             Rectangle {
-                Layout.preferredWidth: 34
-                Layout.preferredHeight: 34
-                radius: 17
-                color: (bar.shellRoot && bar.shellRoot.clipboardOpen)
-                    ? Theme.primaryContainer
-                    : (clipM.containsMouse ? Theme.surfaceContainerHigh : Qt.rgba(Theme.surfaceContainerLowest.r, Theme.surfaceContainerLowest.g, Theme.surfaceContainerLowest.b, 0.92))
-                border.width: 1
-                border.color: (bar.shellRoot && bar.shellRoot.clipboardOpen) ? Theme.primary : Theme.border
-
-                Text {
-                    anchors.centerIn: parent
-                    text: "󰅌"
-                    font.family: Theme.fontFamily
-                    font.pixelSize: 13
-                    color: (bar.shellRoot && bar.shellRoot.clipboardOpen) ? Theme.fgPrimaryContainer : Theme.fg
-                }
-                MouseArea {
-                    id: clipM
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: { if (bar.shellRoot) bar.shellRoot.toggleClipboard(); }
-                }
-            }
-
-            Rectangle {
                 Layout.preferredHeight: 34
                 Layout.preferredWidth: ar.implicitWidth + 20
                 radius: 17
@@ -353,6 +327,32 @@ PanelWindow {
                     cursorShape: Qt.PointingHandCursor
                     onClicked: m => { if (m.button === Qt.RightButton) Audio.toggleMute(); else if (bar.shellRoot) bar.shellRoot.toggleAudioPopup(); }
                     onWheel: w => Audio.adjustVolume(w.angleDelta.y > 0 ? 5 : -5)
+                }
+            }
+
+            Rectangle {
+                Layout.preferredWidth: 34
+                Layout.preferredHeight: 34
+                radius: 17
+                color: (bar.shellRoot && bar.shellRoot.btOpen)
+                    ? Theme.primaryContainer
+                    : (btM.containsMouse ? Theme.surfaceContainerHigh : Qt.rgba(Theme.surfaceContainerLowest.r, Theme.surfaceContainerLowest.g, Theme.surfaceContainerLowest.b, 0.92))
+                border.width: 1
+                border.color: (bar.shellRoot && bar.shellRoot.btOpen) ? Theme.primary : Theme.border
+
+                Text {
+                    anchors.centerIn: parent
+                    text: "󰂯"
+                    font.family: Theme.fontFamily
+                    font.pixelSize: 13
+                    color: (bar.shellRoot && bar.shellRoot.btOpen) ? Theme.fgPrimaryContainer : Theme.secondary
+                }
+                MouseArea {
+                    id: btM
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: { if (bar.shellRoot) bar.shellRoot.toggleBtPopup(); }
                 }
             }
 

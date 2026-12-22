@@ -68,9 +68,11 @@ PanelWindow {
 
     Item {
         id: clipboardAssembly
-        anchors.centerIn: parent
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 28
+        anchors.horizontalCenter: parent.horizontalCenter
         width: 500
-        height: 620
+        height: 500
 
         MouseArea { anchors.fill: parent }
 

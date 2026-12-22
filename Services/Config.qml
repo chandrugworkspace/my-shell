@@ -21,6 +21,8 @@ Singleton {
     property string launcherBannerPath: ""
     property string lockscreenWallpaperPath: ""
     property bool lockscreenFollowDesktop: true
+    property int kbdBacklightLevel: 100
+    property bool kbdAutoOffOnBattery: true
     property int osdTimeout: 1800
     property int notificationTimeout: 4000
     property bool notificationSoundEnabled: true
@@ -61,6 +63,8 @@ Singleton {
             launcherBannerPath: root.launcherBannerPath,
             lockscreenWallpaperPath: root.lockscreenWallpaperPath,
             lockscreenFollowDesktop: root.lockscreenFollowDesktop,
+            kbdBacklightLevel: root.kbdBacklightLevel,
+            kbdAutoOffOnBattery: root.kbdAutoOffOnBattery,
             osdTimeout: root.osdTimeout,
             notificationTimeout: root.notificationTimeout,
             notificationSoundEnabled: root.notificationSoundEnabled,
@@ -115,6 +119,10 @@ Singleton {
             root.lockscreenWallpaperPath = data.lockscreenWallpaperPath;
         if (typeof data.lockscreenFollowDesktop === "boolean")
             root.lockscreenFollowDesktop = data.lockscreenFollowDesktop;
+        if (typeof data.kbdBacklightLevel === "number")
+            root.kbdBacklightLevel = Math.max(0, Math.min(100, Math.round(data.kbdBacklightLevel)));
+        if (typeof data.kbdAutoOffOnBattery === "boolean")
+            root.kbdAutoOffOnBattery = data.kbdAutoOffOnBattery;
         if (typeof data.osdTimeout === "number")
             root.osdTimeout = data.osdTimeout;
         if (typeof data.notificationTimeout === "number")

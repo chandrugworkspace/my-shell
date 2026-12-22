@@ -8,3 +8,4 @@ QuickSettings 1.0 QuickSettings.qml
 CalendarPopup 1.0 CalendarPopup.qml
 EqualizerPopup 1.0 EqualizerPopup.qml
 MediaPopup 1.0 MediaPopup.qml
+BluetoothPopup 1.0 BluetoothPopup.qml

@@ -43,17 +43,17 @@ Singleton {
         Config.save();
 
         if (root.isVideo(path)) {
-         mpvStopProc.command = ["pkill", "-9", "-x", "mpvpaper"];
-         mpvStopProc.running = true;
-     } else {
-         mpvStopProc.command = ["pkill", "-9", "-x", "mpvpaper"];
-         mpvStopProc.running = true;
-         root.activeFramePath = path;
-         if (Config.autoColorSync)
-             root.extractColors(path);
-         else
-             root.isApplying = false;
-     }
+            mpvStopProc.command = ["pkill", "-9", "-x", "mpvpaper"];
+            mpvStopProc.running = true;
+        } else {
+            mpvStopOnlyProc.command = ["pkill", "-9", "-x", "mpvpaper"];
+            mpvStopOnlyProc.running = true;
+            root.activeFramePath = path;
+            if (Config.autoColorSync)
+                root.extractColors(path);
+            else
+                root.isApplying = false;
+        }
     }
 
     function startMpvpaper(path) {
@@ -108,15 +108,16 @@ Singleton {
             return;
         root.currentPath = path;
         if (root.isVideo(path)) {
-         root.startMpvpaper(path);
-         if (Config.autoColorSync)
-             root.extractVideoFrame(path);
-     } else {
-         root.startMpvpaper(path);
-         root.activeFramePath = path;
-         if (Config.autoColorSync)
-             root.extractColors(path);
-     }
+            root.startMpvpaper(path);
+            if (Config.autoColorSync)
+                root.extractVideoFrame(path);
+        } else {
+            mpvStopOnlyProc.command = ["pkill", "-9", "-x", "mpvpaper"];
+            mpvStopOnlyProc.running = true;
+            root.activeFramePath = path;
+            if (Config.autoColorSync)
+                root.extractColors(path);
+        }
     }
 
     Connections {

@@ -10,6 +10,8 @@
   "launcherBannerPath": "/home/chandru/Pictures/Wallpapers/iron-man-golden-titan-ne.webp",
   "lockscreenWallpaperPath": "",
   "lockscreenFollowDesktop": true,
+  "kbdBacklightLevel": 100,
+  "kbdAutoOffOnBattery": true,
   "osdTimeout": 1800,
   "notificationTimeout": 4000,
   "notificationSoundEnabled": true,
@@ -70,7 +72,7 @@
       "format24h": false
     },
     "visualizer": {
-      "enabled": false,
+      "enabled": true,
       "x": 86,
       "y": 660,
       "width": 1280,
