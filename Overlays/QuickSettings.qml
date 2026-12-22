@@ -867,7 +867,7 @@ PanelWindow {
 
                     Repeater {
                         model: [
-                            { icon: "󰌾", label: "Lock",     cmd: "ryoku-shell lock",       danger: false },
+                            { icon: "󰌾", label: "Lock",     cmd: "/usr/bin/ryoku-qylock-lock",       danger: false },
                             { icon: "󰤄", label: "Suspend",  cmd: "systemctl suspend",      danger: false },
                             { icon: "󰍃", label: "Log out",  cmd: "hyprctl dispatch exit",  danger: false },
                             { icon: "󰜉", label: "Reboot",   cmd: "pkill -9 -x mpvpaper 2>/dev/null; pkill -x cava 2>/dev/null; systemctl reboot",       danger: false },

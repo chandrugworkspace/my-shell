@@ -95,6 +95,7 @@ ShellRoot {
     Component.onCompleted: {
         if (Config.loaded)
             Wallpaper.syncCurrent();
+        Quickshell.execDetached(["pkill", "-f", "quickshell/[r]eload-cover"]);
     }
 
     Variants {
