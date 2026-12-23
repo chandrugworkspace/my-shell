@@ -28,6 +28,24 @@
   ],
   "recentChanges": [
     {
+      "label": "Wallpaper",
+      "key": "wallpaperPath",
+      "oldVal": "/home/chandru/Pictures/Wallpapers/973560.webp",
+      "newVal": "/home/chandru/Pictures/Wallpapers/iron-man-the-most-powerful-hero-nx.webp"
+    },
+    {
+      "label": "Wallpaper",
+      "key": "wallpaperPath",
+      "oldVal": "/home/chandru/Pictures/Wallpapers/wallhaven-jelrzq.png",
+      "newVal": "/home/chandru/Pictures/Wallpapers/973560.webp"
+    },
+    {
+      "label": "Wallpaper",
+      "key": "wallpaperPath",
+      "oldVal": "/home/chandru/Pictures/Wallpapers/iron-man-the-most-powerful-hero-nx.webp",
+      "newVal": "/home/chandru/Pictures/Wallpapers/wallhaven-jelrzq.png"
+    },
+    {
       "label": "Launcher banner",
       "key": "launcherBannerPath",
       "oldVal": "/home/chandru/Pictures/Wallpapers/973560.webp",
@@ -44,24 +62,6 @@
       "key": "launcherFollowWallpaper",
       "oldVal": true,
       "newVal": false
-    },
-    {
-      "label": "Clock 24h",
-      "key": "clock24h",
-      "oldVal": false,
-      "newVal": true
-    },
-    {
-      "label": "Clock 24h",
-      "key": "clock24h",
-      "oldVal": true,
-      "newVal": false
-    },
-    {
-      "label": "Clock 24h",
-      "key": "clock24h",
-      "oldVal": false,
-      "newVal": true
     }
   ],
   "widgets": {
