@@ -61,3 +61,7 @@ hl.config({
 })
 hl.bind("ALT + mouse:272", hl.dsp.window.drag(),   { mouse = true })
 hl.bind("ALT + mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+-- Lid close: lock with ryoku-winter and let systemd-logind suspend natively
+pcall(function() hl.unbind("switch:on:Lid Switch") end)
+hl.bind("switch:on:Lid Switch", hl.dsp.exec_cmd("/usr/bin/ryoku-qylock-lock"), { locked = true })
